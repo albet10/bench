@@ -1,0 +1,45 @@
+name: 📚 Inbox Processor — Archiviazione Tecnica
+
+on:
+  schedule:
+    # 21:00 ora italiana CEST (UTC+2) = 19:00 UTC
+    # In CET (inverno) scatta alle 20:00 locale — differenza di 1h accettabile
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry-run (scansiona INBOX, invia report, NO modifiche a Drive/Notion)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  process-inbox:
+    name: Processa INBOX e archivia
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installa dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Processa INBOX e invia report
+        env:
+          GOOGLE_TOKEN_JSON: ${{ secrets.GOOGLE_TOKEN_JSON }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          CLEAR_INBOX_TOKEN: ${{ secrets.CLEAR_INBOX_TOKEN }}
+          CLEAR_INBOX_URL: ${{ secrets.CLEAR_INBOX_URL }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL || 'a.tummillo@gmail.com' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python scripts/inbox_processor.py
