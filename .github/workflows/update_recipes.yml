@@ -1,0 +1,71 @@
+name: Aggiornamento Ricette Mensile
+
+on:
+  schedule:
+    # Il primo di ogni mese alle 09:00 UTC
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Mese (1-12, vuoto = mese corrente)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry-run (non scrive su disco)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  update-recipes:
+    runs-on: ubuntu-latest
+    name: Genera ricette stagionali
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installa dipendenze
+        run: pip install -r requirements.txt anthropic
+
+      - name: Aggiorna ricette
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          MONTH="${{ github.event.inputs.month }}"
+          DRY_RUN="${{ github.event.inputs.dry_run || 'false' }}"
+
+          ARGS=""
+          if [ -n "$MONTH" ]; then
+            ARGS="$ARGS --month $MONTH"
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+
+          python -m dinner_planner.recipe_updater $ARGS
+
+      - name: Commit e push ricette aggiornate
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "dinner-planner-bot"
+          git config user.email "a.tummillo@gmail.com"
+          git add dinner_planner/recipes.py
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica alle ricette."
+          else
+            MONTH=$(date +%B)
+            git commit -m "chore: aggiorna ricette stagionali per $MONTH"
+            git push origin HEAD
+          fi
