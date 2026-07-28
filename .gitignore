@@ -7,3 +7,10 @@ __pycache__/
 .pytest_cache/
 dist/
 *.egg-info/
+
+# DocChain runtime data (per-progetto: blockchain, MDL, file caricati, config)
+docchain/data/
+docchain/config.json
+docchain/.venv/
+docchain/service_stdout.log
+docchain/service_stderr.log

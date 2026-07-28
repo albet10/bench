@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DocChain — {{ project.name }}</title>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand-link" href="/">
+    <div class="brand-icon">DC</div>
+    <div>
+      <div class="brand-name">DocChain</div>
+      <div style="font-size:10px;color:var(--muted)">Registro tecnico immutabile</div>
+    </div>
+  </a>
+  <span class="proj-tag">{{ project.commessa }}{% if project.commessa %} · {% endif %}{{ project.name }}{% if project.client %} · {{ project.client }}{% endif %}</span>
+  <div class="topbar-right">
+    <button class="btn btn-gold" onclick="openRegisterModal(null)">+ Registra documento</button>
+    <a href="/" style="font-size:11px;color:var(--muted);text-decoration:none;padding:6px 10px">&larr; Cambia progetto</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-label">Documenti in elenco</div><div class="stat-val" id="s-tot">—</div></div>
+  <div class="stat"><div class="stat-label">Su blockchain</div><div class="stat-val" style="color:var(--ok)" id="s-on">—</div></div>
+  <div class="stat"><div class="stat-label">Non ancora registrati</div><div class="stat-val" style="color:var(--warn)" id="s-off">—</div></div>
+  <div class="stat"><div class="stat-label">Con timestamp TSA</div><div class="stat-val" style="color:var(--ok)" id="s-tsa">—</div></div>
+  <div class="stat"><div class="stat-label">Integrità catena</div><div class="stat-val" style="font-size:13px;padding-top:3px" id="s-integrity">—</div></div>
+</div>
+
+<div class="server-bar">
+  <div class="server-dot dot-ok" id="srv-dot"></div>
+  <span id="srv-status" style="color:var(--ok)">Server connesso</span>
+  <span style="flex:1"></span>
+  <span id="srv-last" style="color:var(--dim)"></span>
+</div>
+
+<div class="nav">
+  <div class="nav-tab active" onclick="switchView('table',this)">Elenco documenti</div>
+  <div class="nav-tab" onclick="switchView('cards',this)">Vista per categoria</div>
+  <div class="nav-tab" onclick="switchView('compare',this)">Confronta file</div>
+  <div class="nav-tab" onclick="switchView('mdl',this)">Gestione MDL</div>
+  <div class="nav-tab" onclick="switchView('import',this)">Importa Excel</div>
+  <div class="nav-tab" onclick="switchView('email',this)">Email &amp; Notifiche</div>
+</div>
+
+<div class="content">
+
+<!-- VIEW A: TABELLA -->
+<div class="view active" id="view-table">
+  <div class="toolbar">
+    <input id="tbl-q" placeholder="Cerca descrizione o codice..." style="width:220px" oninput="renderTable()"/>
+    <select id="tbl-stato" onchange="renderTable()">
+      <option value="">Tutti gli stati</option>
+      <option>IFR</option><option>IFA</option><option>IFC</option><option>NCR</option><option>Pass</option>
+    </select>
+    <select id="tbl-chain" onchange="renderTable()">
+      <option value="">Tutti</option>
+      <option value="si">Su blockchain</option>
+      <option value="no">Non registrati</option>
+    </select>
+    <span class="tb-sep"></span>
+    <span style="font-size:11px;color:var(--muted)" id="tbl-count"></span>
+    <button class="btn btn-outline" onclick="exportCSV()" style="font-size:11px;padding:5px 12px">Esporta CSV</button>
+    <button class="btn btn-outline" onclick="exportPDF()" style="font-size:11px;padding:5px 12px">Esporta PDF</button>
+  </div>
+  <div class="pdf-header">
+    <h2>Elenco Documenti — {{ project.commessa }} {{ project.name }}</h2>
+    <p>DocChain · Registro tecnico immutabile · Esportato il: <span id="pdf-date"></span></p>
+  </div>
+  <div class="tbl-legend" style="display:flex;align-items:center;gap:16px;padding:7px 16px;background:var(--surf2);border-bottom:1px solid var(--border);font-size:11px;flex-shrink:0">
+    <span style="display:flex;align-items:center;gap:5px;color:var(--ok);font-weight:500">
+      <span style="width:10px;height:10px;border-radius:2px;background:var(--surface);border:1px solid var(--ok-bd);display:inline-block"></span>
+      Su blockchain — hash certificato
+    </span>
+    <span style="display:flex;align-items:center;gap:5px;color:var(--warn);font-weight:500">
+      <span style="width:10px;height:10px;border-radius:2px;background:#FDF3E0;border:1px solid var(--warn-bd);display:inline-block"></span>
+      Non ancora registrati
+    </span>
+    <span style="color:var(--dim)">· Clicca una riga per il dettaglio crittografico</span>
+  </div>
+  <div class="tbl-wrap">
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th style="width:32px">N°</th>
+          <th>Descrizione documento</th>
+          <th style="width:50px">Rev.</th>
+          <th style="width:100px">Data effettiva</th>
+          <th style="width:70px">Stato</th>
+          <th style="width:70px">Su chain</th>
+          <th style="width:60px">Blocco</th>
+          <th style="width:60px">TSA</th>
+          <th style="width:110px">Azioni</th>
+        </tr>
+      </thead>
+      <tbody id="tbl-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- VIEW B: CARD -->
+<div class="view" id="view-cards">
+  <div class="view-b-wrap">
+    <div class="sidebar-cat" id="sidebar-cat">
+      <div class="cat-header">Categoria</div>
+      <div class="cat-item active" onclick="setCat('',this)">Tutti <span class="cat-count" id="cc-all">0</span></div>
+      <div id="cat-items"></div>
+      <div style="flex:1"></div>
+    </div>
+    <div class="card-area">
+      <div class="card-grid" id="card-grid"></div>
+    </div>
+    <div class="detail-panel" id="detail-panel">
+      <div class="dp-title" style="color:var(--muted)">Seleziona un documento</div>
+      <div style="padding:16px;font-size:12px;color:var(--dim)">Clicca una card per vederne il dettaglio e la posizione sulla blockchain.</div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW C: CONFRONTA FILE -->
+<div class="view" id="view-compare">
+  <div class="compare-layout">
+    <div class="cmp-card">
+      <div class="cmp-title">File da verificare</div>
+      <div class="drop-zone" id="dz">
+        <input type="file" id="cmp-input" multiple onchange="addFiles(this.files)"/>
+        <div style="font-size:13px;color:var(--text)">Trascina uno o più file</div>
+        <div style="font-size:11px;color:var(--dim);margin-top:4px">PDF, DWG, XLSX — qualsiasi formato</div>
+      </div>
+      <div class="file-queue" id="fqueue"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-gold" id="cmp-btn" onclick="runCompare()" style="display:none">Verifica sulla blockchain</button>
+        <button class="btn btn-ghost" onclick="clearCmp()" style="font-size:11px">Pulisci</button>
+      </div>
+      <div style="margin-top:12px;padding:10px 12px;background:var(--surf2);border-radius:var(--r);font-size:11px;color:var(--muted)">
+        Lo SHA-256 viene calcolato nel browser; il server verifica se corrisponde a un blocco registrato.
+      </div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-title">Risultati</div>
+      <div id="cmp-results" style="color:var(--muted);font-size:12px">
+        Carica i file a sinistra per verificare se sono registrati sulla blockchain.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW: GESTIONE MDL -->
+<div class="view" id="view-mdl">
+  <div class="mdl-layout">
+    <div class="mdl-list-panel">
+      <div class="mdl-list-header">
+        <span id="mdl-count">Documenti</span>
+        <input id="mdl-search" placeholder="Cerca..." style="font-size:11px;padding:4px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);outline:none;width:120px" oninput="renderMdlList()"/>
+      </div>
+      <button class="new-doc-btn" onclick="newDoc()">+ Nuovo documento</button>
+      <div class="mdl-list-body" id="mdl-list-body"></div>
+    </div>
+    <div class="mdl-edit-panel" id="mdl-edit-panel">
+      <div style="color:var(--muted);font-size:12px;padding:20px 0">
+        Seleziona un documento dalla lista per modificarlo, oppure clicca <strong style="color:var(--text)">Nuovo documento</strong> per aggiungerne uno.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW: IMPORTA EXCEL -->
+<div class="view" id="view-import">
+  <div class="import-layout">
+    <div class="imp-card">
+      <div class="imp-title">Carica documento Excel (MDL)</div>
+      <div class="imp-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Prepara il file Excel</div>
+          <div class="step-desc">Il file deve avere una riga di intestazione con le colonne: <strong>Descrizione</strong> (obbligatoria), Codice, Revisione, Categoria, Trasmittal, Data Prevista, Data Effettiva, Stato, Note, Responsabile, Destinatari. Le colonne possono essere in qualsiasi ordine — il sistema le riconosce automaticamente.</div>
+        </div>
+      </div>
+      <div class="imp-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Carica il file</div>
+          <div class="step-desc">
+            <div class="drop-zone" id="xl-drop" style="margin-top:8px">
+              <input type="file" id="xl-input" accept=".xlsx,.xls" onchange="onXlSelect(this)"/>
+              <div>Trascina il file .xlsx oppure clicca</div>
+            </div>
+            <div id="xl-preview" style="display:none;margin-top:8px;padding:8px 12px;background:var(--surf2);border-radius:var(--r);font-size:12px;align-items:center;gap:8px">
+              <span id="xl-fname" style="flex:1;font-weight:500"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="imp-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Importa</div>
+          <div class="step-desc">I documenti nuovi vengono aggiunti all'elenco. Quelli già presenti (stesso codice + revisione) vengono aggiornati.</div>
+        </div>
+      </div>
+      <button class="btn btn-gold" id="xl-import-btn" onclick="doImport()" style="display:none;margin-top:12px">Importa nella MDL</button>
+      <div id="xl-alert" style="margin-top:10px"></div>
+    </div>
+
+    <div class="imp-card">
+      <div class="imp-title">Formato atteso</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:14px">
+        Il sistema riconosce automaticamente la riga di intestazione e le colonne chiave.
+      </div>
+      <table style="width:100%;font-size:11px;border-collapse:collapse">
+        <thead>
+          <tr style="background:var(--surf3)">
+            <th style="padding:6px 10px;text-align:left;border-bottom:1px solid var(--border);color:var(--muted);font-weight:600">Colonna riconosciuta</th>
+            <th style="padding:6px 10px;text-align:left;border-bottom:1px solid var(--border);color:var(--muted);font-weight:600">Obbligatoria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 10px">DESCRIZIONE / DESCRIPTION</td><td style="padding:6px 10px;color:var(--ok);font-weight:600">Sì</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--surf2)"><td style="padding:6px 10px">CODICE / CODE</td><td style="padding:6px 10px;color:var(--muted)">No (auto-generato)</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 10px">REVISIONE / REVISION</td><td style="padding:6px 10px;color:var(--muted)">No</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--surf2)"><td style="padding:6px 10px">DATA PREVISTA / DATA EFFETTIVA</td><td style="padding:6px 10px;color:var(--muted)">No</td></tr>
+          <tr><td style="padding:6px 10px">NOTE / RESPONSABILE / DESTINATARI</td><td style="padding:6px 10px;color:var(--muted)">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW: EMAIL & NOTIFICHE -->
+<div class="view" id="view-email">
+  <div class="email-layout">
+    <div class="em-card">
+      <div class="em-title">Configurazione SMTP — Outlook 365</div>
+
+      <div class="em-toggle" id="em-toggle-row" onclick="toggleEmail()">
+        <div class="toggle-track" id="em-toggle"><div class="toggle-thumb"></div></div>
+        <div>
+          <div style="font-size:12px;font-weight:500" id="em-toggle-label">Notifiche disabilitate</div>
+          <div style="font-size:11px;color:var(--muted)">Abilita per inviare email ad ogni registrazione blockchain</div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Email mittente (Outlook 365)</label>
+          <input class="field-input" id="em-user" type="text" placeholder="tua.email@azienda.it"/>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Password per app</label>
+          <input class="field-input" id="em-pass" type="password" placeholder="Lascia vuoto per non modificare"/>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group" style="flex:2">
+          <label class="field-label">Nome mittente</label>
+          <input class="field-input" id="em-fname" type="text" placeholder="DocChain — Registro Tecnico"/>
+        </div>
+        <div class="field-group" style="flex:1">
+          <label class="field-label">Progetto</label>
+          <input class="field-input" id="em-proj" type="text" placeholder="888 · COMEF"/>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;margin-top:4px">
+        La password per app si genera su mysignins.microsoft.com → Aggiungi metodo → Password per app
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn btn-gold" onclick="saveEmailConfig()">Salva configurazione</button>
+        <button class="btn btn-outline" onclick="sendTestEmail()">Invia email di test</button>
+      </div>
+      <div id="em-alert" style="margin-top:10px"></div>
+    </div>
+
+    <div class="em-card">
+      <div class="em-title">Mailing list di progetto</div>
+      <div class="recipient-list" id="recipient-list"></div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <input class="field-input" id="new-recipient" placeholder="nuova@email.it" style="flex:1" onkeydown="if(event.key==='Enter')addRecipient()"/>
+        <button class="btn btn-outline" onclick="addRecipient()" style="flex-shrink:0">Aggiungi</button>
+      </div>
+      <div style="margin-top:16px">
+        <div class="em-title">Anteprima email automatica</div>
+        <div class="em-preview">
+          <strong>Oggetto:</strong> [DocChain] Blocco #N — CODICE (STATO)<br>
+          <strong>Documento:</strong> Codice Rev.X<br>
+          <strong>Registrato da:</strong> autore<br>
+          <strong>Timestamp TSA:</strong> RFC 3161 · FreeTSA.org (se disponibile)<br>
+          <strong>Hash documento / hash blocco:</strong> sha256:...
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- MODAL DETTAGLIO BLOCCO -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="modal-title-text"></span>
+      <button class="btn-xs" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="detail-wrap" id="modal-body"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
+      <button class="btn btn-outline" onclick="copyHash()" id="copy-hash-btn">Copia hash blocco</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REGISTRAZIONE -->
+<div class="modal-overlay" id="reg-modal" onclick="if(event.target===this)closeRegisterModal()">
+  <div class="modal">
+    <div class="modal-title">
+      <span>Registra documento sulla blockchain</span>
+      <button class="btn-xs" onclick="closeRegisterModal()">&times;</button>
+    </div>
+    <div class="drop-zone" id="reg-dz" style="margin-bottom:12px">
+      <input type="file" id="reg-file" onchange="onRegFileSelect(this)"/>
+      <div style="font-size:13px;color:var(--text)">Trascina il file oppure clicca</div>
+      <div id="reg-file-info" style="font-size:11px;color:var(--dim);margin-top:6px"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group" style="flex:2">
+        <label class="field-label">Codice documento *</label>
+        <input class="field-input" id="reg-code"/>
+      </div>
+      <div class="field-group" style="flex:1">
+        <label class="field-label">Revisione</label>
+        <input class="field-input" id="reg-rev"/>
+      </div>
+    </div>
+    <div class="field-group" style="margin-bottom:10px">
+      <label class="field-label">Descrizione *</label>
+      <input class="field-input" id="reg-desc"/>
+    </div>
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">Categoria</label>
+        <select class="field-select" id="reg-cat">
+          <option>ADM</option><option>DAT</option><option>REL</option><option>MOD</option><option>PGR</option><option>IT</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Stato</label>
+        <select class="field-select" id="reg-stato">
+          <option>IFR</option><option>IFA</option><option>IFC</option><option>NCR</option><option>Pass</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">Autore *</label>
+        <input class="field-input" id="reg-author" placeholder="Nome cognome"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Difficoltà mining</label>
+        <input class="field-input" id="reg-difficulty" type="number" min="1" max="6" value="4"/>
+      </div>
+    </div>
+    <div class="field-group" style="margin-bottom:10px">
+      <label class="field-label">Note</label>
+      <input class="field-input" id="reg-note"/>
+    </div>
+    <div id="reg-alert"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeRegisterModal()">Annulla</button>
+      <button class="btn btn-gold" id="reg-submit-btn" onclick="submitRegister()">Mina blocco</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>DocChain v1.0 — MVP · {{ project.commessa }} {{ project.name }}</div>
+  <div style="font-size:11px;color:var(--dim)">Modalità live — dati sincronizzati con il server</div>
+</div>
+
+<script>const PROJECT_ID = {{ project.id | tojson }};</script>
+<script src="/static/app.js"></script>
+</body>
+</html>
