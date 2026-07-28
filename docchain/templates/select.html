@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DocChain — Seleziona progetto</title>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body class="select-body">
+
+<div class="select-wrap">
+  <div class="select-brand">
+    <div class="brand-icon-lg">DC</div>
+    <div>
+      <div class="select-title">DocChain</div>
+      <div class="select-sub">Registro tecnico immutabile — selezione progetto</div>
+    </div>
+  </div>
+
+  <div class="select-card">
+    <div class="select-card-head">
+      <span>I tuoi progetti</span>
+      <button class="btn btn-gold" onclick="openNewProject()">+ Nuovo progetto</button>
+    </div>
+    <div id="project-list" class="project-list">
+      <div class="empty-note">Caricamento progetti...</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="new-proj-modal" onclick="if(event.target===this)closeNewProject()">
+  <div class="modal">
+    <div class="modal-title">
+      <span>Nuovo progetto</span>
+      <button class="btn-xs" onclick="closeNewProject()">&times;</button>
+    </div>
+    <div class="field-group" style="margin-bottom:10px">
+      <label class="field-label">Nome progetto *</label>
+      <input class="field-input" id="np-name" placeholder="es. Revamping Linea 3"/>
+    </div>
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">Commessa</label>
+        <input class="field-input" id="np-commessa" placeholder="es. 888"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Cliente</label>
+        <input class="field-input" id="np-client" placeholder="es. COMEF"/>
+      </div>
+    </div>
+    <div class="field-group" style="margin-bottom:10px">
+      <label class="field-label">Data inizio</label>
+      <input class="field-input" id="np-date" type="date"/>
+    </div>
+    <div id="np-alert"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeNewProject()">Annulla</button>
+      <button class="btn btn-gold" onclick="submitNewProject()">Crea progetto</button>
+    </div>
+  </div>
+</div>
+
+<script>
+async function loadProjects() {
+  const list = document.getElementById('project-list');
+  try {
+    const res = await fetch('/api/projects');
+    const projects = await res.json();
+    if (!projects.length) {
+      list.innerHTML = '<div class="empty-note">Nessun progetto ancora creato. Clicca "Nuovo progetto" per iniziare.</div>';
+      return;
+    }
+    list.innerHTML = projects.map(p => `
+      <div class="project-row" onclick="location.href='/project/${p.id}'">
+        <div class="project-row-main">
+          <div class="project-row-name">${p.name}</div>
+          <div class="project-row-meta">${p.commessa ? p.commessa + ' · ' : ''}${p.client || ''}</div>
+        </div>
+        <div class="project-row-stats">
+          <span>${p.stats.documents_total} documenti</span>
+          <span class="ok">${p.stats.on_chain} su chain</span>
+          <span class="warn">${p.stats.not_registered} da registrare</span>
+        </div>
+        <div class="project-row-arrow">&rarr;</div>
+      </div>
+    `).join('');
+  } catch (e) {
+    list.innerHTML = '<div class="empty-note err">Impossibile contattare il server DocChain.</div>';
+  }
+}
+
+function openNewProject() {
+  document.getElementById('np-name').value = '';
+  document.getElementById('np-commessa').value = '';
+  document.getElementById('np-client').value = '';
+  document.getElementById('np-date').value = '';
+  document.getElementById('np-alert').innerHTML = '';
+  document.getElementById('new-proj-modal').classList.add('open');
+}
+function closeNewProject() {
+  document.getElementById('new-proj-modal').classList.remove('open');
+}
+
+async function submitNewProject() {
+  const name = document.getElementById('np-name').value.trim();
+  const alertEl = document.getElementById('np-alert');
+  if (!name) { alertEl.innerHTML = '<span class="badge b-err">Il nome è obbligatorio.</span>'; return; }
+  const body = {
+    name,
+    commessa: document.getElementById('np-commessa').value.trim(),
+    client: document.getElementById('np-client').value.trim(),
+    start_date: document.getElementById('np-date').value,
+  };
+  try {
+    const res = await fetch('/api/projects', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (data.success) {
+      location.href = '/project/' + data.project.id;
+    } else {
+      alertEl.innerHTML = `<span class="badge b-err">${data.error}</span>`;
+    }
+  } catch (e) {
+    alertEl.innerHTML = '<span class="badge b-err">Errore di connessione al server.</span>';
+  }
+}
+
+loadProjects();
+</script>
+</body>
+</html>
