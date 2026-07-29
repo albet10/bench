@@ -9,12 +9,48 @@ template *B&W Project Management Risk and Opportunity Register* (rev. Sisecam, 1
 
 | File | Cosa contiene |
 |---|---|
-| `mockup.html` | Sorgente del mockup, con `__GUIDANCE_JSON__` come segnaposto dei dati checklist |
+| `mockup.html` | Sorgente unico, con `__GUIDANCE_JSON__` come segnaposto dei dati checklist |
 | `guidance.json` | Le 242 voci della *Guidance List* estratte dal workbook |
-| `mockup.build.html` | Build pubblicabile: `mockup.html` con la checklist iniettata |
-| `build.py` | Inietta `guidance.json` in `mockup.html` e produce la build |
+| `build.py` | Inietta la checklist e produce le due uscite qui sotto |
+| `mockup.build.html` | Corpo per l'Artifact di anteprima |
+| `risk-register.html` | **File standalone auto-salvante**, da aprire dal disco |
 
-Per rigenerare la build: `python3 build.py`
+Per rigenerare le build: `python3 build.py`
+
+## Persistenza — il file si aggiorna da solo
+
+Il registro vive dentro il file HTML, in un blocco
+`<script type="application/json" id="register-data">`. Salvando, quel blocco viene
+riscritto e il resto del file resta identico: il `.html` **è** il registro, non un
+visualizzatore che legge dati da un'altra parte.
+
+Tre livelli, dal più automatico al più manuale:
+
+1. **`localStorage` a ogni modifica.** Rete di sicurezza immediata: se chiudi la
+   scheda per sbaglio, alla riapertura il file propone di ripristinare la versione
+   più recente. Non richiede nessuna azione.
+2. **File collegato** (Chrome, Edge, Opera). Con *Salva con nome…* o *Collega questo
+   file* si concede una volta il permesso di scrittura; da lì in poi ogni modifica
+   viene scritta nel `.html` sul disco dopo 800 ms di inattività. Questo è il
+   comportamento "aggiornato man mano".
+3. **Salva copia.** Fallback per Firefox e Safari, che non espongono la File System
+   Access API: scarica una copia aggiornata del file da sovrascrivere a mano.
+
+### Vincoli tecnici verificati, non presunti
+
+- `file://` **è** un contesto sicuro in Chromium: `showSaveFilePicker` e
+  `showOpenFilePicker` sono disponibili e funzionanti anche con la pagina aperta da
+  disco. La scrittura in-place è quindi reale, non simulata.
+- `fetch(location.href)` è invece **bloccato** su `file://`. Il file non può
+  rileggere il proprio sorgente, quindi la copia intatta viene catturata da
+  `document.documentElement.outerHTML` all'avvio dello script, prima che il
+  rendering tocchi il DOM.
+- Salvataggi ripetuti **non fanno crescere il file**: il blocco dati viene
+  sostituito, non accodato. Misurato su due generazioni successive, la differenza
+  corrisponde al solo record aggiunto (+186 byte).
+- Il permesso di scrittura non sopravvive alla chiusura del browser: alla
+  riapertura serve un clic su *Collega questo file*. I dati però sono già nel file,
+  quindi non si perde nulla.
 
 ## Regole estratte dal workbook
 

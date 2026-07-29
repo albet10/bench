@@ -243,6 +243,20 @@ tbody tr{cursor:pointer}
 .banner{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;padding:11px 14px;margin-bottom:18px;font-size:13px;color:var(--ink-2)}
 .banner b{color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
 
+/* ---------- barra di salvataggio ---------- */
+.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 24px;background:var(--card-2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px}
+.savebar .state{display:inline-flex;align-items:center;gap:7px}
+.savebar .state .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.savebar .state .glyph{font-size:10px}
+.savebar .state.linked{color:var(--ink)}
+.savebar .state.linked .dot{background:var(--good)}
+.savebar .state.dirty .dot{background:var(--warning)}
+.savebar .state.unlinked{color:var(--ink-2)}
+.savebar .state.unlinked .dot{background:var(--ink-3)}
+.savebar .fname{color:var(--ink-2)}
+.savebar .spacer{flex:1}
+.recovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 24px;background:var(--accent-wash);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px}
+
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);align-items:center;padding:0 8px}
@@ -277,6 +291,8 @@ tbody tr{cursor:pointer}
 
   <main>
     <div class="titleblock" id="titleblock"></div>
+    <div class="recovery" id="recovery" hidden></div>
+    <div class="savebar" id="savebar"></div>
 
     <!-- ============ 01 PROGETTO ============ -->
     <section class="view" id="view-progetto">
@@ -494,8 +510,17 @@ tbody tr{cursor:pointer}
 
 <div class="toast" id="toast"></div>
 
+<!-- I dati del registro vivono qui dentro: salvando, questo blocco viene riscritto nel file. -->
+<script type="application/json" id="register-data">null</script>
+
 <script>
 "use strict";
+
+/* Il sorgente intatto va catturato subito: su file:// il browser vieta di
+   rileggere la propria pagina con fetch(), quindi questa è l'unica copia
+   fedele da cui ricostruire il file al salvataggio. */
+const STANDALONE = document.documentElement.dataset.rrApp === "1";
+const PRISTINE = STANDALONE ? "<!doctype html>\n" + document.documentElement.outerHTML : null;
 
 /* ============================================================
    Regole estratte dal workbook sorgente
@@ -848,6 +873,33 @@ function renderPhases(){
   $("#d-phases").innerHTML = PHASES_IT.map((p,i)=>
     `<button class="phase" data-phase="${i}" aria-current="${i===phase}"><span class="pn">${i+1}</span>${p}</button>`).join("");
 }
+function calcboxHTML(r, isRisk){
+  const rank = roRank(r), b = band(rank);
+  return `<div class="calcbox" data-calcbox>
+    <div class="item"><div class="k">RO Rank</div><div class="v">${rank!=null?`<span class="rank b${b}"><span class="glyph">${BAND_GLYPH[b]}</span>${rank}</span>`:"—"}</div></div>
+    <div class="item"><div class="k">Banda</div><div class="v" style="font-size:14px">${rank!=null?BAND_LABEL[b]:"—"}</div></div>
+    <div class="item"><div class="k">${isRisk?"Contingency calcolata":"Offset calcolato"}</div><div class="v" style="font-size:15px">${fmt(calcContingency(r))}</div></div>
+    <div class="item"><div class="k">Fattore probabilità</div><div class="v" style="font-size:15px">${r.prob?(PROB_FACTOR[r.prob]*100)+"%":"—"}</div></div>
+  </div>`;
+}
+function costSuggestHTML(r){
+  const sugg = suggestCostImpact(r.man);
+  if(!sugg) return "";
+  return `Suggerito dal valore gestito: <b>${sugg}</b>${sugg!==r.cost?` · <button type="button" class="btn sm" data-apply-cost="${sugg}" style="margin-left:4px">applica</button>`:""}`;
+}
+
+/* Aggiorna solo i valori derivati, senza ricostruire i campi: ricostruirli
+   mentre l'utente scrive gli farebbe perdere il fuoco a ogni tasto. */
+function refreshDerived(){
+  if(!editing) return;
+  const r = editing.record, isRisk = editing.kind==="risk";
+  $$("#d-body [data-calcbox]").forEach(el=>{ el.outerHTML = calcboxHTML(r, isRisk); });
+  const sg = document.querySelector("#d-body [data-cost-suggest]");
+  if(sg) sg.innerHTML = costSuggestHTML(r);
+  const cc = document.querySelector("#d-body [data-calc-contingency]");
+  if(cc) cc.value = fmt(calcContingency(r));
+}
+
 function renderPane(){
   const r = editing.record, isRisk = editing.kind==="risk";
   const STRATS = isRisk ? RISK_STRATEGIES : OPP_STRATEGIES;
@@ -855,12 +907,7 @@ function renderPane(){
   const rank = roRank(r), b = band(rank);
   const sugg = suggestCostImpact(r.man);
 
-  const calcbox = `<div class="calcbox">
-    <div class="item"><div class="k">RO Rank</div><div class="v">${rank!=null?`<span class="rank b${b}"><span class="glyph">${BAND_GLYPH[b]}</span>${rank}</span>`:"—"}</div></div>
-    <div class="item"><div class="k">Banda</div><div class="v" style="font-size:14px">${rank!=null?BAND_LABEL[b]:"—"}</div></div>
-    <div class="item"><div class="k">${isRisk?"Contingency calcolata":"Offset calcolato"}</div><div class="v" style="font-size:15px">${fmt(calcContingency(r))}</div></div>
-    <div class="item"><div class="k">Fattore probabilità</div><div class="v" style="font-size:15px">${r.prob?(PROB_FACTOR[r.prob]*100)+"%":"—"}</div></div>
-  </div>`;
+  const calcbox = calcboxHTML(r, isRisk);
 
   const panes = [
     // 1. Identify
@@ -880,8 +927,8 @@ function renderPane(){
     // 2. Evaluate
     `<div class="pane on">
       <div class="grid2">
-        <div class="field"><label>Impatto non gestito <span class="src">/ Unmanaged Impact</span></label><input type="number" data-f="unm" value="${r.unm||0}"></div>
-        <div class="field"><label>Impatto gestito <span class="src">/ Managed Impact</span></label><input type="number" data-f="man" value="${r.man||0}"></div>
+        <div class="field"><label>Impatto non gestito <span class="src">/ Unmanaged Impact</span></label><input type="number" data-f="unm" value="${r.unm||''}" placeholder="0"></div>
+        <div class="field"><label>Impatto gestito <span class="src">/ Managed Impact</span></label><input type="number" data-f="man" value="${r.man||''}" placeholder="0"></div>
       </div>
       <p class="hint">L'impatto gestito è la stima <i>dopo</i> la mitigazione, e va aggiornato a ogni revisione. È il valore su cui si basano impatto costo e contingency.</p>
       <div class="grid2">
@@ -898,7 +945,7 @@ function renderPane(){
           <select data-f="sched"><option value="0">—</option>${[1,2,3,4,5].map(i=>`<option value="${i}"${r.sched===i?" selected":""}>${i} · ${SCHED_SCALE[i]}</option>`).join("")}</select></div>
         <div class="field"><label>Impatto costo</label>
           <select data-f="cost"><option value="0">—</option>${[1,2,3,4,5].map(i=>`<option value="${i}"${r.cost===i?" selected":""}>${i} · ${cur()} ${s.l[i-1]}</option>`).join("")}</select>
-          ${sugg?`<span class="src">Suggerito dal valore gestito: <b>${sugg}</b>${sugg!==r.cost?` · <button type="button" class="btn sm" data-apply-cost="${sugg}" style="margin-left:4px">applica</button>`:""}</span>`:""}</div>
+          <span class="src" data-cost-suggest>${costSuggestHTML(r)}</span></div>
         <div class="field"><label>Probabilità</label>
           <select data-f="prob"><option value="0">—</option>${[1,2,3,4,5].map(i=>`<option value="${i}"${r.prob===i?" selected":""}>${i} · ${PROB_SCALE[i]}</option>`).join("")}</select></div>
       </div>
@@ -916,15 +963,177 @@ function renderPane(){
     `<div class="pane on">
       ${calcbox}
       <div class="grid2">
-        <div class="field"><label>${isRisk?"Incluso come costo diretto":"Ottenuto come risparmio diretto"} <span class="src">/ ${isRisk?"Included As Direct Cost":"Achieved As Direct Savings"}</span></label><input type="number" data-f="direct" value="${r.direct||0}"></div>
-        <div class="field"><label>${isRisk?"Trattenuto come contingency":"Offset di contingency"} <span class="src">/ ${isRisk?"Retained as Contingency":"Contingency Offset"}</span></label><input type="number" data-f="cont" value="${r.cont||0}"></div>
+        <div class="field"><label>${isRisk?"Incluso come costo diretto":"Ottenuto come risparmio diretto"} <span class="src">/ ${isRisk?"Included As Direct Cost":"Achieved As Direct Savings"}</span></label><input type="number" data-f="direct" value="${r.direct||''}" placeholder="0"></div>
+        <div class="field"><label>${isRisk?"Trattenuto come contingency":"Offset di contingency"} <span class="src">/ ${isRisk?"Retained as Contingency":"Contingency Offset"}</span></label><input type="number" data-f="cont" value="${r.cont||''}" placeholder="0"></div>
       </div>
-      <div class="field"><label>Contingency calcolata <span class="src">/ formula del template</span></label><input readonly value="${fmt(calcContingency(r))}"></div>
+      <div class="field"><label>Contingency calcolata <span class="src">/ formula del template</span></label><input readonly data-calc-contingency value="${fmt(calcContingency(r))}"></div>
       <p class="hint">Impatto gestito × punto alto della fascia di probabilità (${r.prob?PROB_FACTOR[r.prob]*100+"%":"—"}) − quota già a costo diretto. Non si edita.</p>
     </div>`
   ];
   $("#d-body").innerHTML = panes[phase];
 }
+
+/* ============================================================
+   Persistenza — tre livelli
+   1. localStorage a ogni modifica, rete di sicurezza immediata
+   2. file collegato via File System Access API: il .html si riscrive da solo
+   3. download di una copia aggiornata, per i browser senza (2)
+   ============================================================ */
+const STORAGE_KEY = "epci-risk-register/v1";
+let fileHandle = null;
+let dirty = false;
+let lastSaved = null;
+let saveTimer = null;
+
+const snapshot = () => ({v:1, saved:new Date().toISOString(), project, risks:RISKS, opps:OPPS});
+
+function applySnapshot(s){
+  if(!s || !s.project) return false;
+  Object.assign(project, s.project);
+  RISKS.length = 0; (s.risks||[]).forEach(r=>RISKS.push(r));
+  OPPS.length  = 0; (s.opps ||[]).forEach(r=>OPPS.push(r));
+  return true;
+}
+
+function suggestedName(){
+  const slug = (project.customer||"registro").replace(/[^\w\-]+/g,"_").slice(0,40);
+  return `${slug}_Risk_Register_${project.date||"nuovo"}.html`;
+}
+
+/* Riscrive il blocco JSON dentro il sorgente originale, lasciando intatto tutto il resto. */
+function buildFileSource(){
+  const json = JSON.stringify(snapshot()).replace(/</g,"\\u003c");
+  return PRISTINE.replace(
+    /(<script[^>]*id="register-data"[^>]*>)[\s\S]*?(<\/script>)/,
+    (m,open,close) => open + "\n" + json + "\n" + close);
+}
+
+function touch(){
+  dirty = true;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot())); }catch(e){/* quota o storage disabilitato */}
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(writeToFile, 800);
+  renderSaveBar();
+}
+
+async function writeToFile(){
+  if(!fileHandle || !STANDALONE){ renderSaveBar(); return; }
+  try{
+    const w = await fileHandle.createWritable();
+    await w.write(buildFileSource());
+    await w.close();
+    dirty = false; lastSaved = new Date();
+  }catch(e){
+    toast("Scrittura nel file non riuscita: "+e.message+" — i dati restano nel browser.");
+  }
+  renderSaveBar();
+}
+
+async function linkFile(mode){
+  if(!STANDALONE){
+    toast("Il collegamento al file funziona nel file standalone aperto dal tuo disco, non in questa anteprima.");
+    return;
+  }
+  if(!window.showOpenFilePicker){
+    toast("Questo browser non espone la File System Access API. Usa «Salva copia».");
+    return;
+  }
+  const types = [{description:"Registro HTML", accept:{"text/html":[".html"]}}];
+  try{
+    if(mode === "existing"){
+      [fileHandle] = await window.showOpenFilePicker({types});
+    }else{
+      fileHandle = await window.showSaveFilePicker({suggestedName:suggestedName(), types});
+    }
+    if(await fileHandle.requestPermission({mode:"readwrite"}) !== "granted"){
+      fileHandle = null;
+      toast("Permesso di scrittura negato: il file non è stato collegato.");
+      renderSaveBar();
+      return;
+    }
+    await writeToFile();
+    toast(`Collegato a ${fileHandle.name} — da ora si aggiorna a ogni modifica.`);
+  }catch(e){
+    if(e.name !== "AbortError") toast("Collegamento non riuscito: "+e.message);
+  }
+  renderSaveBar();
+}
+
+function downloadCopy(){
+  if(!STANDALONE){
+    toast("La copia autonoma si genera dal file standalone, non da questa anteprima.");
+    return;
+  }
+  const blob = new Blob([buildFileSource()], {type:"text/html"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = suggestedName();
+  a.click();
+  URL.revokeObjectURL(a.href);
+  dirty = false; lastSaved = new Date();
+  renderSaveBar();
+  toast("Copia aggiornata scaricata: "+a.download);
+}
+
+function renderSaveBar(){
+  const t = lastSaved ? lastSaved.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"}) : null;
+  let cls, glyph, text;
+  if(fileHandle && !dirty){ cls="linked";   glyph="●"; text=`File aggiornato${t?" alle "+t:""}`; }
+  else if(fileHandle){       cls="dirty";    glyph="◑"; text="Scrittura in corso…"; }
+  else if(dirty){            cls="dirty";    glyph="◑"; text="Modifiche salvate solo nel browser"; }
+  else {                     cls="unlinked"; glyph="○"; text=STANDALONE ? "Nessun file collegato" : "Anteprima — dati nel browser"; }
+
+  $("#savebar").innerHTML = `
+    <span class="state ${cls}"><span class="dot"></span><span class="glyph">${glyph}</span>${text}</span>
+    ${fileHandle?`<span class="fname">· ${esc(fileHandle.name)}</span>`:""}
+    <span class="spacer"></span>
+    ${fileHandle?"":`<button class="btn sm" data-save="new">Salva con nome…</button>
+    <button class="btn sm" data-save="existing">Collega questo file</button>`}
+    <button class="btn sm" data-save="copy">Salva copia</button>`;
+}
+
+function offerRecovery(){
+  let local = null;
+  try{ local = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }catch(e){}
+  const embedded = readEmbedded();
+  if(!local) return;
+  if(embedded && local.saved <= embedded.saved) return;
+  const when = new Date(local.saved).toLocaleString("it-IT");
+  const el = $("#recovery");
+  el.hidden = false;
+  el.innerHTML = `<span>Nel browser c'è una versione più recente del file (${when}), non ancora scritta su disco.</span>
+    <span class="spacer" style="flex:1"></span>
+    <button class="btn sm" id="rec-yes">Ripristina</button>
+    <button class="btn sm" id="rec-no">Ignora</button>`;
+  $("#rec-yes").addEventListener("click", ()=>{
+    applySnapshot(local); syncProjectForm(); renderTitleBlock(); renderProjectView(); renderAll();
+    el.hidden = true; dirty = true; renderSaveBar();
+    toast("Versione del browser ripristinata. Salvala per scriverla nel file.");
+  });
+  $("#rec-no").addEventListener("click", ()=>{ el.hidden = true; });
+}
+
+function readEmbedded(){
+  try{
+    const raw = ($("#register-data").textContent||"").trim();
+    return raw && raw !== "null" ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
+function syncProjectForm(){
+  $("#p-customer").value = project.customer;
+  $("#p-location").value = project.location;
+  $("#p-scope").value    = project.scope;
+  $("#p-date").value     = project.date;
+  $("#p-meeting").value  = project.meeting;
+  $("#p-by").value       = project.by;
+  $("#p-value").value    = project.value;
+  $("#p-currency").value = project.currency;
+}
+
+window.addEventListener("beforeunload", e=>{
+  if(dirty && !fileHandle){ e.preventDefault(); e.returnValue = ""; }
+});
 
 /* ============================================================
    Eventi
@@ -948,7 +1157,7 @@ function toast(msg){
     const key = sel.slice(3);
     const map = {customer:"customer",location:"location",scope:"scope",date:"date",meeting:"meeting",by:"by",value:"value",currency:"currency"};
     project[map[key]] = key==="value" ? Number($(sel).value)||0 : $(sel).value;
-    renderTitleBlock(); renderProjectView(); renderAll();
+    renderTitleBlock(); renderProjectView(); renderAll(); touch();
   });
 });
 
@@ -987,20 +1196,26 @@ document.addEventListener("click", e=>{
     return;
   }
   const ac = e.target.closest("[data-apply-cost]");
-  if(ac){ editing.record.cost = +ac.dataset.applyCost; renderPane(); return; }
+  if(ac && editing){
+    editing.record.cost = +ac.dataset.applyCost;
+    const sel = document.querySelector('#d-body [data-f="cost"]');
+    if(sel) sel.value = String(editing.record.cost);
+    refreshDerived();
+    return;
+  }
 
   const demo = e.target.closest("[data-demo]");
   if(demo){ toast(demo.dataset.demo); return; }
 });
 
+const NUMERIC_FIELDS = ["unm","man","direct","cont","sched","cost","prob"];
 $("#d-body").addEventListener("input", e=>{
   const f = e.target.dataset.f; if(!f || !editing) return;
-  const numeric = ["unm","man","direct","cont","sched","cost","prob"].includes(f);
-  editing.record[f] = numeric ? Number(e.target.value)||0 : e.target.value;
-  if(["sched","cost","prob","man","direct","strat"].includes(f)) renderPane();
-});
-$("#d-body").addEventListener("change", e=>{
-  if(e.target.dataset.f) renderPane();
+  editing.record[f] = NUMERIC_FIELDS.includes(f) ? Number(e.target.value)||0 : e.target.value;
+  // La sola strategia cambia il testo della pagina; tutto il resto sono numeri derivati.
+  // Il rendering completo è differito per non toccare il DOM durante un blur.
+  if(f === "strat") setTimeout(()=>{ if(editing) renderPane(); }, 0);
+  else refreshDerived();
 });
 
 $("#add-risk").addEventListener("click", ()=>openDrawer("risk", null, true));
@@ -1015,7 +1230,7 @@ $("#d-save").addEventListener("click", ()=>{
   const data = kind==="risk" ? RISKS : OPPS;
   if(isNew) data.push(record);
   else Object.assign(data.find(r=>r.id===record.id), record);
-  closeDrawer(); renderAll();
+  closeDrawer(); renderAll(); touch();
   toast(isNew ? `Voce ${record.id} aggiunta al registro` : `Voce ${record.id} aggiornata`);
 });
 $("#d-delete").addEventListener("click", ()=>{
@@ -1023,14 +1238,24 @@ $("#d-delete").addEventListener("click", ()=>{
   const data = kind==="risk" ? RISKS : OPPS;
   const i = data.findIndex(r=>r.id===record.id);
   if(i>-1) data.splice(i,1);
-  closeDrawer(); renderAll(); toast(`Voce ${record.id} eliminata`);
+  closeDrawer(); renderAll(); touch(); toast(`Voce ${record.id} eliminata`);
 });
 $("#f-g-q").addEventListener("input", renderRBSItems);
+
+$("#savebar").addEventListener("click", e=>{
+  const b = e.target.closest("[data-save]"); if(!b) return;
+  if(b.dataset.save === "copy") downloadCopy(); else linkFile(b.dataset.save);
+});
 
 function renderAll(){
   renderDiscFilters();
   renderTable("risk"); renderTable("opp");
   renderKPIs(); renderMatrix(); renderBars();
 }
-renderTitleBlock(); renderProjectView(); renderRBS(); renderAll(); show("progetto");
+
+/* Avvio: i dati incorporati nel file vincono; il browser fa solo da rete di sicurezza. */
+applySnapshot(readEmbedded());
+syncProjectForm();
+renderTitleBlock(); renderProjectView(); renderRBS(); renderAll(); renderSaveBar(); show("progetto");
+offerRecovery();
 </script>
