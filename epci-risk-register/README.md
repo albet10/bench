@@ -29,8 +29,8 @@ Tre livelli, dal più automatico al più manuale:
 1. **`localStorage` a ogni modifica.** Rete di sicurezza immediata: se chiudi la
    scheda per sbaglio, alla riapertura il file propone di ripristinare la versione
    più recente. Non richiede nessuna azione.
-2. **File collegato** (Chrome, Edge, Opera). Con *Salva con nome…* o *Collega questo
-   file* si concede una volta il permesso di scrittura; da lì in poi ogni modifica
+2. **File collegato** (Chrome, Edge, Opera). Con *Collega a file nuovo…* o *Collega a file
+   esistente…* si concede una volta il permesso di scrittura; da lì in poi ogni modifica
    viene scritta nel `.html` sul disco dopo 800 ms di inattività. Questo è il
    comportamento "aggiornato man mano".
 3. **Salva copia.** Fallback per Firefox e Safari, che non espongono la File System
@@ -49,7 +49,7 @@ Tre livelli, dal più automatico al più manuale:
   sostituito, non accodato. Misurato su due generazioni successive, la differenza
   corrisponde al solo record aggiunto (+186 byte).
 - Il permesso di scrittura non sopravvive alla chiusura del browser: alla
-  riapertura serve un clic su *Collega questo file*. I dati però sono già nel file,
+  riapertura serve un clic su *Collega a file esistente…*. I dati però sono già nel file,
   quindi non si perde nulla.
 
 ## Regole estratte dal workbook

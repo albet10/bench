@@ -1091,12 +1091,20 @@ function renderSaveBar(){
   else if(dirty){            cls="dirty";    glyph="◑"; text="Modifiche salvate solo nel browser"; }
   else {                     cls="unlinked"; glyph="○"; text=STANDALONE ? "Nessun file collegato" : "Anteprima — dati nel browser"; }
 
+  // In anteprima i pulsanti di collegamento non possono funzionare: niente vicoli ciechi.
+  const canLink = STANDALONE && !!window.showOpenFilePicker;
+  const actions = fileHandle ? "" : canLink
+    ? `<button class="btn sm" data-save="new">Collega a file nuovo…</button>
+       <button class="btn sm" data-save="existing">Collega a file esistente…</button>`
+    : `<span class="muted">${STANDALONE
+        ? "Questo browser non sa scrivere nel file: usa «Salva copia»."
+        : "Il collegamento al file funziona nel file scaricato, non qui."}</span>`;
+
   $("#savebar").innerHTML = `
     <span class="state ${cls}"><span class="dot"></span><span class="glyph">${glyph}</span>${text}</span>
     ${fileHandle?`<span class="fname">· ${esc(fileHandle.name)}</span>`:""}
     <span class="spacer"></span>
-    ${fileHandle?"":`<button class="btn sm" data-save="new">Salva con nome…</button>
-    <button class="btn sm" data-save="existing">Collega questo file</button>`}
+    ${actions}
     <button class="btn sm" data-save="copy">Salva copia</button>`;
 }
 
