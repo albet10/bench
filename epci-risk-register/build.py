@@ -12,12 +12,16 @@ import pathlib
 
 here = pathlib.Path(__file__).parent
 guidance = json.loads((here / "guidance.json").read_text(encoding="utf-8"))
+profiles = json.loads((here / "rbs-profiles.json").read_text(encoding="utf-8"))
 src = (here / "mockup.html").read_text(encoding="utf-8")
 
-if "__GUIDANCE_JSON__" not in src:
-    raise SystemExit("segnaposto __GUIDANCE_JSON__ non trovato in mockup.html")
+for token in ("__GUIDANCE_JSON__", "__RBS_PROFILES_JSON__"):
+    if token not in src:
+        raise SystemExit(f"segnaposto {token} non trovato in mockup.html")
 
-body = src.replace("__GUIDANCE_JSON__", json.dumps(guidance, ensure_ascii=False, separators=(",", ":")))
+compact = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+body = src.replace("__GUIDANCE_JSON__", compact(guidance))
+body = body.replace("__RBS_PROFILES_JSON__", compact(profiles))
 
 (here / "mockup.build.html").write_text(body, encoding="utf-8")
 
@@ -35,4 +39,5 @@ standalone = (
 
 print(f"mockup.build.html  {len(body):>7} byte  (anteprima Artifact)")
 print(f"risk-register.html {len(standalone):>7} byte  (standalone, auto-salvante)")
-print(f"checklist RBS: {len(guidance)} voci")
+extra = sum(len(v.get("extra", [])) for v in profiles.values())
+print(f"RBS: {len(guidance)} voci da template + {extra} voci di profilo su {len(profiles)} profili")

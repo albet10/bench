@@ -69,7 +69,7 @@
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{margin:0;font-family:var(--mono);font-weight:600;text-wrap:balance}
+h1,h2,h3,h4{margin:0;font-family:var(--sans);font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -78,48 +78,48 @@ button,input,select,textarea{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
 .rail{background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;padding:0 0 16px}
 .brand{padding:18px 16px 14px;border-bottom:1px solid var(--line)}
-.brand .mark{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.brand .name{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:-.01em;margin-top:5px;line-height:1.25}
-.navgroup{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:16px 16px 6px}
-.navitem{display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--ink-2);font-family:var(--mono);font-size:12.5px;border-left:2px solid transparent}
+.brand .mark{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.brand .name{font-family:var(--sans);font-size:15.5px;font-weight:650;letter-spacing:-.02em;margin-top:5px;line-height:1.25}
+.navgroup{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:16px 16px 6px}
+.navitem{display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--ink-2);font-family:var(--sans);font-size:13px;border-left:2px solid transparent}
 .navitem:hover{background:var(--card-2);color:var(--ink)}
 .navitem[aria-current="true"]{color:var(--ink);border-left-color:var(--accent);background:var(--accent-wash);font-weight:600}
-.navitem .n{font-size:9.5px;color:var(--ink-3);min-width:14px}
+.navitem .n{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);min-width:14px}
 .navitem[aria-current="true"] .n{color:var(--accent)}
-.railfoot{margin-top:auto;padding:14px 16px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--ink-3);line-height:1.6}
+.railfoot{margin-top:auto;padding:14px 16px 0;border-top:1px solid var(--line);font-family:var(--sans);font-size:10px;color:var(--ink-3);line-height:1.6}
 
 main{min-width:0;display:flex;flex-direction:column}
 
 /* ---------- title block (cartiglio) ---------- */
 .titleblock{background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:stretch}
 .tb-cell{padding:9px 16px;border-right:1px solid var(--line-soft);min-width:0}
-.tb-cell .k{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.tb-cell .k{font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .tb-cell .v{font-family:var(--mono);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-cell.grow{flex:1}
 .tb-rank{margin-left:auto;display:flex;align-items:center;gap:10px;padding:9px 16px;border-left:1px solid var(--line-soft)}
-.rankchip{font-family:var(--mono);font-size:11px;background:var(--accent);color:var(--accent-ink);padding:4px 9px;border-radius:2px;font-weight:600;letter-spacing:.04em}
+.rankchip{font-family:var(--sans);font-size:11px;background:var(--accent);color:var(--accent-ink);padding:4px 9px;border-radius:2px;font-weight:600;letter-spacing:.04em}
 
 .view{padding:22px 24px 60px;display:none}
 .view.active{display:block}
 .viewhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
-.viewhead h2{font-size:19px;letter-spacing:-.01em}
-.viewhead p{margin:5px 0 0;color:var(--ink-2);max-width:64ch;font-size:13px}
+.viewhead h2{font-size:22px;letter-spacing:-.022em}
+.viewhead p{margin:6px 0 0;color:var(--ink-2);max-width:64ch;font-size:13.5px;line-height:1.55}
 
 /* ---------- generic ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow)}
 .card-h{padding:11px 14px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card-h h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.card-h h3{font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
 .card-b{padding:14px}
-.btn{font-family:var(--mono);font-size:12px;padding:7px 13px;border:1px solid var(--line);background:var(--card);border-radius:2px;cursor:pointer;white-space:nowrap}
+.btn{font-family:var(--sans);font-size:12.5px;padding:7px 13px;border:1px solid var(--line);background:var(--card);border-radius:2px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .btn.primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
 .btn.sm{padding:4px 9px;font-size:11px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.field > label{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
-.field .src{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);text-transform:none;letter-spacing:0}
+.field > label{font-family:var(--sans);font-size:11.5px;font-weight:550;letter-spacing:0;color:var(--ink-2)}
+.field .src{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink-3)}
 .field input,.field select,.field textarea{background:var(--card-2);border:1px solid var(--line);border-radius:2px;padding:7px 9px;font-family:var(--mono);font-size:12.5px;width:100%}
-.field textarea{font-family:var(--sans);font-size:13px;resize:vertical;min-height:64px}
+.field textarea{font-family:var(--mono);font-size:12.5px;line-height:1.55;resize:vertical;min-height:64px}
 .field input[readonly]{background:transparent;border-style:dashed;color:var(--ink-2)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
@@ -127,24 +127,24 @@ main{min-width:0;display:flex;flex-direction:column}
 /* ---------- KPI strip ---------- */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
 .kpi{background:var(--card);padding:12px 14px}
-.kpi .k{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .k{font-family:var(--sans);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
 .kpi .v{font-family:var(--mono);font-size:20px;font-weight:600;margin-top:5px;letter-spacing:-.02em}
-.kpi .s{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.kpi .s{font-family:var(--sans);font-size:10.5px;color:var(--ink-3);margin-top:2px}
 
 /* ---------- table ---------- */
 .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12px}
-thead th{position:sticky;top:0;background:var(--card-2);text-align:left;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-thead tr.phase th{font-size:9px;letter-spacing:.14em;color:var(--accent);background:var(--card);border-bottom:1px solid var(--line-soft);padding:7px 10px}
+thead th{position:sticky;top:0;background:var(--card-2);font-family:var(--sans);text-align:left;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead tr.phase th{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--accent);background:var(--card);border-bottom:1px solid var(--line-soft);padding:7px 10px}
 tbody td{padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
 tbody tr:hover{background:var(--card-2)}
 tbody tr{cursor:pointer}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.desc{font-family:var(--sans);font-size:13px;max-width:34ch;min-width:22ch}
+.desc{font-family:var(--mono);font-size:12px;line-height:1.5;max-width:34ch;min-width:22ch}
 .muted{color:var(--ink-3)}
 .idcell{color:var(--ink-3);font-size:11px}
 
-.pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:2px;border:1px solid var(--line);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:10px;padding:2px 7px;border-radius:2px;border:1px solid var(--line);white-space:nowrap}
 .pill .dot{width:6px;height:6px;border-radius:50%;flex:none}
 .pill.open .dot{background:var(--warning)}
 .pill.closed .dot{background:var(--good)}
@@ -159,14 +159,14 @@ tbody tr{cursor:pointer}
 
 /* ---------- toolbar ---------- */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.toolbar input[type="search"]{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 10px;font-family:var(--mono);font-size:12px;min-width:210px}
-.toolbar select{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 9px;font-family:var(--mono);font-size:12px}
+.toolbar input[type="search"]{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 10px;font-family:var(--sans);font-size:13px;min-width:210px}
+.toolbar select{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 9px;font-family:var(--sans);font-size:12.5px}
 .toolbar .spacer{flex:1}
 
 /* ---------- matrix ---------- */
 .matrixwrap{overflow-x:auto}
 .matrix{border-collapse:separate;border-spacing:2px;font-family:var(--mono)}
-.matrix th{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:4px 6px;background:none;position:static;border:0}
+.matrix th{font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:4px 6px;background:none;position:static;border:0}
 .matrix th.axis{width:22px;text-align:right;padding:0 6px 0 0}
 .matrix th.axistitle{writing-mode:vertical-rl;transform:rotate(180deg);padding:0;width:16px;letter-spacing:.14em}
 .mcell{width:64px;height:48px;border:1px solid var(--line);border-radius:2px;cursor:pointer;padding:4px 6px;text-align:left;background:var(--card-2);position:relative;display:block}
@@ -178,84 +178,113 @@ tbody tr{cursor:pointer}
 .mcell.b4{background:var(--critical-fill)}
 .mcell:hover{border-color:var(--accent)}
 .mcell.on{outline:2px solid var(--accent);outline-offset:1px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-family:var(--sans);font-size:10.5px;color:var(--ink-2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:2px;border:1px solid var(--line);font-style:normal}
 
 /* ---------- bars ---------- */
 .bars{display:flex;flex-direction:column;gap:9px}
-.bar{display:grid;grid-template-columns:120px 1fr 92px;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px}
+.bar{display:grid;grid-template-columns:120px 1fr 92px;align-items:center;gap:10px;font-family:var(--sans);font-size:12.5px}
 .bar .track{height:14px;background:var(--card-2);border-radius:2px;overflow:hidden}
 .bar .fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0}
-.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.bar .val{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 
 /* ---------- guidance ---------- */
 .rbs{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}
 .rbslist{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;box-shadow:var(--shadow)}
-.rbslist button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:8px 12px;font-family:var(--mono);font-size:11.5px;cursor:pointer;color:var(--ink-2)}
+.rbslist button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:8px 12px;font-family:var(--sans);font-size:12.5px;cursor:pointer;color:var(--ink-2)}
 .rbslist button:hover{background:var(--card-2);color:var(--ink)}
 .rbslist button[aria-current="true"]{background:var(--accent-wash);color:var(--ink);font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
-.rbslist .cat{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px 5px;border-bottom:1px solid var(--line-soft)}
-.rbslist .ct{color:var(--ink-3);font-size:10px}
+.rbslist .cat{font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px 5px;border-bottom:1px solid var(--line-soft)}
+.rbslist .ct{font-family:var(--mono);color:var(--ink-3);font-size:10.5px}
 .gitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .gitem{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow)}
 .gitem h4{font-size:12.5px;line-height:1.35}
 .gitem p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
 .gitem .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
-.gitem .ref{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.06em}
+.gitem .ref{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:11px;color:var(--ink-3)}
+.rbslist button.empty{opacity:.4}
+.orig{font-family:var(--sans);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;border-radius:2px;border:1px solid var(--line);font-weight:600}
+.orig.template{color:var(--ink-3)}
+.orig.profilo{color:var(--accent);border-color:var(--accent);background:var(--accent-wash)}
+.profnote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ink-2)}
+.profnote b{color:var(--ink)}
+.check{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.check input{accent-color:var(--accent)}
 
 /* ---------- export ---------- */
 .exportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .filecard{display:flex;flex-direction:column;gap:12px;padding:16px}
-.filecard .ext{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.filecard .ext{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .filecard h3{font-size:15px}
 .filecard ul{margin:0;padding-left:17px;color:var(--ink-2);font-size:13px;display:flex;flex-direction:column;gap:4px}
 .sheettabs{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap}
-.sheettab{font-family:var(--mono);font-size:10px;padding:3px 8px;background:var(--card-2);border:1px solid var(--line);border-bottom-color:transparent;border-radius:2px 2px 0 0;color:var(--ink-2)}
+.sheettab{font-family:var(--sans);font-size:10px;padding:3px 8px;background:var(--card-2);border:1px solid var(--line);border-bottom-color:transparent;border-radius:2px 2px 0 0;color:var(--ink-2)}
 
 /* ---------- drawer ---------- */
 .scrim{position:fixed;inset:0;background:rgba(8,12,16,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--card);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
 .drawer.on{transform:none}
-.drawer header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.drawer header h3{font-size:14px}
-.drawer header .sub{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.drawer > header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.drawer > header h3{font-size:15px}
+.drawer > header .sub{font-family:var(--sans);font-size:10px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
 .phases{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--card-2)}
-.phase{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:9px 13px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);cursor:pointer;white-space:nowrap;letter-spacing:.05em}
+.phase{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:9px 13px;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);cursor:pointer;white-space:nowrap;letter-spacing:.05em}
 .phase:hover{color:var(--ink)}
-.phase[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;background:var(--card)}
-.phase .pn{opacity:.6;margin-right:5px}
+.phase[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:650;background:var(--card)}
+.phase.done{color:var(--ink-2)}
+.phase .pn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:6px;border-radius:50%;border:1px solid var(--line);font-family:var(--mono);font-size:9px;vertical-align:-3px}
+.phase.done .pn{background:var(--good);border-color:var(--good);color:#fff}
+.phase[aria-current="true"] .pn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.d-outcome{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:11px 18px;background:var(--accent-wash);border-bottom:1px solid var(--line)}
+.d-outcome .item .k{font-family:var(--sans);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.d-outcome .item .v{font-family:var(--mono);font-size:17px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.d-outcome .item .v.sm{font-size:14px}
+.d-outcome .pending{font-family:var(--sans);font-size:11.5px;font-weight:400;color:var(--ink-3)}
+
+.stephead{display:block;padding-bottom:4px;border-bottom:1px solid var(--line-soft)}
+.stephead .n{font-family:var(--sans);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.stephead h4{font-size:15px;margin-top:5px;letter-spacing:-.015em}
+.stephead .cols{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin:6px 0 10px}
+
+.d-missing{padding:9px 18px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:12px;color:var(--ink-2);background:var(--card)}
+.d-missing.ok{color:var(--good)}
+.d-missing .glyph{font-family:var(--mono);margin-right:5px}
+.d-missing .lnk{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled:hover{border-color:var(--line);color:inherit}
 .drawer .body{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
 .drawer .foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;background:var(--card-2)}
 .pane{display:none;flex-direction:column;gap:14px}
 .pane.on{display:flex}
 .calcbox{background:var(--accent-wash);border:1px solid var(--line);border-radius:3px;padding:12px 13px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.calcbox .item .k{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.calcbox .item .k{font-family:var(--sans);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
 .calcbox .item .v{font-family:var(--mono);font-size:17px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
-.hint{font-size:12px;color:var(--ink-3);font-family:var(--sans);margin:0}
-.scaleref{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;background:var(--card-2);border:1px solid var(--line-soft);border-radius:2px;padding:9px 11px}
-.scaleref b{color:var(--ink);font-weight:600}
+.hint{font-size:12.5px;line-height:1.55;color:var(--ink-3);font-family:var(--sans);margin:0}
+.scaleref{font-family:var(--sans);font-size:11.5px;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;background:var(--card-2);border:1px solid var(--line-soft);border-radius:2px;padding:9px 11px}
+.scaleref b{font-family:var(--mono);color:var(--ink);font-weight:600}
 
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:10px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:all .2s;z-index:60;max-width:min(520px,92vw);text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:13px;padding:10px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:all .2s;z-index:60;max-width:min(520px,92vw);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 .banner{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;padding:11px 14px;margin-bottom:18px;font-size:13px;color:var(--ink-2)}
-.banner b{color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+.banner b{color:var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
 
 /* ---------- barra di salvataggio ---------- */
-.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 24px;background:var(--card-2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px}
+.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 24px;background:var(--card-2);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:12.5px}
 .savebar .state{display:inline-flex;align-items:center;gap:7px}
 .savebar .state .dot{width:7px;height:7px;border-radius:50%;flex:none}
-.savebar .state .glyph{font-size:10px}
+.savebar .state .glyph{font-family:var(--mono);font-size:10px}
 .savebar .state.linked{color:var(--ink)}
 .savebar .state.linked .dot{background:var(--good)}
 .savebar .state.dirty .dot{background:var(--warning)}
 .savebar .state.unlinked{color:var(--ink-2)}
 .savebar .state.unlinked .dot{background:var(--ink-3)}
-.savebar .fname{color:var(--ink-2)}
+.savebar .fname{font-family:var(--mono);color:var(--ink-2)}
 .savebar .spacer{flex:1}
-.recovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 24px;background:var(--accent-wash);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px}
+.recovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 24px;background:var(--accent-wash);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:12.5px}
 
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
@@ -332,11 +361,15 @@ tbody tr{cursor:pointer}
                 </select>
               </div>
             </div>
+            <div class="field">
+              <label>Tipologia di commessa <span class="src">sceglie la struttura RBS usata in identificazione</span></label>
+              <select id="p-rbs"></select>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-h"><h3>Ranking &amp; scale derivate</h3><span class="muted" style="font-family:var(--mono);font-size:10px">calcolato</span></div>
+          <div class="card-h"><h3>Ranking &amp; scale derivate</h3><span class="muted" style="font-size:11px">calcolato</span></div>
           <div class="card-b" style="display:flex;flex-direction:column;gap:14px">
             <div id="rankbands" class="bars"></div>
             <div>
@@ -374,7 +407,7 @@ tbody tr{cursor:pointer}
         <select id="f-risk-disc"></select>
         <select id="f-risk-band"><option value="">Tutte le bande</option><option value="4">Critico (20–25)</option><option value="3">Alto (13–19)</option><option value="2">Medio (6–12)</option><option value="1">Basso (1–5)</option></select>
         <span class="spacer"></span>
-        <span class="muted" style="font-family:var(--mono);font-size:11px" id="risk-count"></span>
+        <span class="muted" style="font-size:12px" id="risk-count"></span>
       </div>
       <div class="tablewrap"><table id="t-risk"></table></div>
     </section>
@@ -394,7 +427,7 @@ tbody tr{cursor:pointer}
         <select id="f-opp-status"><option value="">Tutti gli stati</option><option>Open</option><option>Closed</option><option>On hold</option></select>
         <select id="f-opp-disc"></select>
         <span class="spacer"></span>
-        <span class="muted" style="font-family:var(--mono);font-size:11px" id="opp-count"></span>
+        <span class="muted" style="font-size:12px" id="opp-count"></span>
       </div>
       <div class="tablewrap"><table id="t-opp"></table></div>
     </section>
@@ -404,13 +437,23 @@ tbody tr{cursor:pointer}
       <div class="viewhead">
         <div>
           <h2>Guida RBS — checklist di identificazione</h2>
-          <p>Le <b id="g-total">242</b> voci della <i>Guidance List</i> del template, organizzate per categoria. Servono a non dimenticare rischi tipici EPCI durante la sessione di identificazione.</p>
+          <p><b id="g-total">242</b> voci da scorrere durante la sessione di identificazione, perché un rischio tipico non resti fuori dal registro solo perché nessuno se n'è ricordato.</p>
+        </div>
+        <div class="field" style="min-width:300px;max-width:360px">
+          <label for="f-rbs-prof">Struttura in uso <span class="src">la scegli in base al tipo di commessa</span></label>
+          <select id="f-rbs-prof"></select>
         </div>
       </div>
+      <div class="profnote" id="rbs-profnote"></div>
       <div class="rbs">
         <div class="rbslist" id="rbs-nav"></div>
         <div>
-          <div class="toolbar"><input type="search" id="f-g-q" placeholder="Cerca nella checklist…" style="min-width:260px"><span class="spacer"></span><span class="muted" style="font-family:var(--mono);font-size:11px" id="g-count"></span></div>
+          <div class="toolbar">
+            <input type="search" id="f-g-q" placeholder="Cerca in tutta la struttura…" style="min-width:280px">
+            <label class="check"><input type="checkbox" id="f-g-only"> Solo voci del profilo</label>
+            <span class="spacer"></span>
+            <span class="muted" style="font-size:12px" id="g-count"></span>
+          </div>
           <div class="gitems" id="rbs-items"></div>
         </div>
       </div>
@@ -427,7 +470,7 @@ tbody tr{cursor:pointer}
       <div class="kpis" id="kpi-all"></div>
       <div class="grid2" style="align-items:start;gap:16px">
         <div class="card">
-          <div class="card-h"><h3>Matrice probabilità × impatto</h3><span class="muted" style="font-family:var(--mono);font-size:10px">clic = filtra</span></div>
+          <div class="card-h"><h3>Matrice probabilità × impatto</h3><span class="muted" style="font-size:11px">clic = filtra</span></div>
           <div class="card-b">
             <div class="matrixwrap"><table class="matrix" id="matrix"></table></div>
             <div class="legend">
@@ -499,12 +542,16 @@ tbody tr{cursor:pointer}
     <button class="btn sm" id="d-close">Chiudi</button>
   </header>
   <nav class="phases" id="d-phases"></nav>
+  <div class="d-outcome" id="d-outcome"></div>
   <div class="body" id="d-body"></div>
+  <div class="d-missing" id="d-missing"></div>
   <div class="foot">
-    <button class="btn primary" id="d-save">Salva</button>
-    <button class="btn" id="d-cancel">Annulla</button>
+    <button class="btn" id="d-back">← Indietro</button>
+    <button class="btn" id="d-next">Avanti →</button>
     <span class="spacer" style="flex:1"></span>
     <button class="btn sm" id="d-delete" style="color:var(--critical);border-color:var(--line)">Elimina</button>
+    <button class="btn" id="d-cancel">Annulla</button>
+    <button class="btn primary" id="d-save">Salva nel registro</button>
   </div>
 </aside>
 
@@ -573,7 +620,7 @@ const CURRENCIES = {EUR:"€", USD:"$", GBP:"£", TRY:"₺"};
 const project = {
   customer:"Sisecam", location:"Hungary", scope:"Glass factory filter and WHR",
   date:"2022-07-12", meeting:"Risk review #4", by:"CM",
-  value:7010000, currency:"EUR"
+  value:7010000, currency:"EUR", rbs:"epci-generale"
 };
 
 const RISKS = [
@@ -600,6 +647,7 @@ const OPPS = [
 ];
 
 const GUIDANCE = __GUIDANCE_JSON__;
+const RBS_PROFILES = __RBS_PROFILES_JSON__;
 
 /* ============================================================
    Calcoli
@@ -716,7 +764,7 @@ function renderTable(which){
       <td class="num">${r.cost||"<span class='muted'>—</span>"}</td>
       <td class="num">${r.prob||"<span class='muted'>—</span>"}</td>
       <td>${rankCell(r)}</td>
-      <td>${r.strat?esc(r.strat):"<span class='muted'>—</span>"}${r.stratDesc?`<div class="muted" style="font-family:var(--sans);font-size:11.5px;max-width:26ch;margin-top:3px">${esc(r.stratDesc)}</div>`:""}</td>
+      <td>${r.strat?esc(r.strat):"<span class='muted'>—</span>"}${r.stratDesc?`<div class="muted" style="font-size:11.5px;max-width:26ch;margin-top:3px">${esc(r.stratDesc)}</div>`:""}</td>
       <td class="num">${r.direct?fmt(r.direct):"<span class='muted'>—</span>"}</td>
       <td class="num">${calcContingency(r)?fmt(calcContingency(r)):"<span class='muted'>—</span>"}</td>
       <td>${esc(r.trigger)||"<span class='muted'>—</span>"}</td>
@@ -791,7 +839,7 @@ function renderBars(){
   $("#bars-top").innerHTML = top.map(r=>{
     const n = roRank(r), b = band(n);
     return `<div class="bar" style="grid-template-columns:1fr 62px 92px">
-      <span style="font-family:var(--sans);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.desc)}">${esc(r.desc)}</span>
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.desc)}">${esc(r.desc)}</span>
       <span class="rank b${b}" style="justify-self:start"><span class="glyph">${BAND_GLYPH[b]}</span>${n}</span>
       <span class="val">${r.man?fmtShort(r.man):"—"}</span></div>`;
   }).join("") || `<p class="hint">Nessun rischio aperto valutato.</p>`;
@@ -807,35 +855,104 @@ function renderDiscFilters(){
   fill("#f-opp-disc", OPPS, "Tutte le discipline");
 }
 
-/* ---------- RBS ---------- */
+/* ---------- RBS ----------
+   La struttura attiva = le voci del template (sempre presenti, tracciabili al
+   file sorgente) più le voci specifiche del profilo di commessa scelto. */
 let activeSub = null;
+let LIB = [];
+
+function buildLibrary(){
+  const prof = RBS_PROFILES[project.rbs] || RBS_PROFILES["epci-generale"];
+  const extra = (prof.extra||[]).map(e=>({
+    category: "P. "+prof.nome, subcategory: e.gruppo,
+    title: e.title, description: e.description, origine: "profilo"
+  }));
+  const base = GUIDANCE.map(g=>({...g, origine: "template"}));
+  LIB = extra.concat(base);
+  if(activeSub && !LIB.some(g=>g.subcategory===activeSub)) activeSub = null;
+}
+
+function renderProfileSelect(){
+  const keys = Object.keys(RBS_PROFILES);
+  const opts = keys.map(k=>`<option value="${k}"${k===project.rbs?" selected":""}>${esc(RBS_PROFILES[k].nome)}</option>`).join("");
+  ["#f-rbs-prof","#p-rbs"].forEach(sel=>{ const el=$(sel); if(el) el.innerHTML = opts; });
+  const prof = RBS_PROFILES[project.rbs] || RBS_PROFILES["epci-generale"];
+  const n = (prof.extra||[]).length;
+  $("#rbs-profnote").innerHTML = n
+    ? `<b>${esc(prof.nome)}</b> — ${esc(prof.sottotitolo)}. Aggiunge <b>${n} voci</b> specifiche alle ${GUIDANCE.length} del template, segnate con <span class="orig profilo">profilo</span>.`
+    : `<b>${esc(prof.nome)}</b> — ${esc(prof.sottotitolo)}.`;
+}
+
 function renderRBS(){
+  buildLibrary();
+  renderProfileSelect();
+  const q = ($("#f-g-q").value||"").toLowerCase();
+  const onlyProf = $("#f-g-only").checked;
+  const inScope = g => (!onlyProf || g.origine==="profilo")
+    && (!q || (g.title+" "+g.description+" "+g.subcategory).toLowerCase().includes(q));
+
+  // I conteggi del menu riflettono la ricerca, così si vede subito dove sono i risultati.
   const subs = [];
-  GUIDANCE.forEach(g=>{ if(!subs.find(s=>s.k===g.subcategory)) subs.push({k:g.subcategory, cat:g.category, n:0}); });
-  subs.forEach(s=>{ s.n = GUIDANCE.filter(g=>g.subcategory===s.k).length; });
-  let html = "", lastCat = null;
-  html += `<button data-sub="" aria-current="${activeSub===null}"><span>Tutte le voci</span><span class="ct">${GUIDANCE.length}</span></button>`;
+  LIB.forEach(g=>{ if(!subs.find(s=>s.k===g.subcategory)) subs.push({k:g.subcategory, cat:g.category}); });
+  subs.forEach(s=>{ s.n = LIB.filter(g=>g.subcategory===s.k && inScope(g)).length; });
+  const tot = LIB.filter(inScope).length;
+
+  let html = `<button data-sub="" aria-current="${activeSub===null}"><span>Tutte le voci</span><span class="ct">${tot}</span></button>`;
+  let lastCat = null;
   subs.forEach(s=>{
     if(s.cat!==lastCat){ html += `<div class="cat">${esc(s.cat)}</div>`; lastCat = s.cat; }
-    html += `<button data-sub="${esc(s.k)}" aria-current="${activeSub===s.k}"><span>${esc(s.k)}</span><span class="ct">${s.n}</span></button>`;
+    html += `<button data-sub="${esc(s.k)}" aria-current="${activeSub===s.k}"${s.n?"":' class="empty"'}>
+      <span>${esc(s.k)}</span><span class="ct">${s.n}</span></button>`;
   });
   $("#rbs-nav").innerHTML = html;
-  $("#g-total").textContent = GUIDANCE.length;
+  $("#g-total").textContent = LIB.length;
   renderRBSItems();
 }
+
 function renderRBSItems(){
   const q = ($("#f-g-q").value||"").toLowerCase();
-  const items = GUIDANCE.filter(g=>
+  const onlyProf = $("#f-g-only").checked;
+  const items = LIB.filter(g=>
     (!activeSub || g.subcategory===activeSub) &&
-    (!q || (g.title+" "+g.description).toLowerCase().includes(q)));
-  $("#g-count").textContent = `${items.length} voci`;
-  $("#rbs-items").innerHTML = items.length ? items.map((g,i)=>`<article class="gitem">
+    (!onlyProf || g.origine==="profilo") &&
+    (!q || (g.title+" "+g.description+" "+g.subcategory).toLowerCase().includes(q)));
+
+  $("#g-count").textContent = q && !activeSub
+    ? `${items.length} risultati su tutta la struttura`
+    : `${items.length} voci`;
+
+  $("#rbs-items").innerHTML = items.length ? items.map(g=>`<article class="gitem">
       <h4>${esc(g.title)}</h4>
       <p>${esc(g.description)}</p>
-      <div class="foot"><span class="ref">${esc(g.subcategory)}</span>
-      <button class="btn sm" data-add-guidance="${GUIDANCE.indexOf(g)}">Aggiungi al registro →</button></div>
+      <div class="foot">
+        <span class="ref"><span class="orig ${g.origine}">${g.origine}</span> ${esc(g.subcategory)}</span>
+        <button class="btn sm" data-add-guidance="${LIB.indexOf(g)}">Aggiungi al registro →</button></div>
     </article>`).join("")
-    : `<p class="hint">Nessuna voce trovata.</p>`;
+    : emptyStateHTML(q);
+}
+
+/* Un termine può esistere in un profilo diverso da quello in uso: dirlo evita
+   di concludere che la voce non esista. */
+function otherProfileHits(q){
+  if(!q) return [];
+  return Object.keys(RBS_PROFILES)
+    .filter(k => k !== project.rbs)
+    .map(k => ({
+      k, nome: RBS_PROFILES[k].nome,
+      n: (RBS_PROFILES[k].extra||[]).filter(e =>
+          (e.title+" "+e.description+" "+e.gruppo).toLowerCase().includes(q)).length
+    }))
+    .filter(x => x.n > 0);
+}
+
+function emptyStateHTML(q){
+  const parts = [`Nessuna voce corrisponde${q?` a «${esc(q)}»`:""}${activeSub?` dentro ${esc(activeSub)}`:""}.`];
+  if(activeSub && q) parts.push(`<button class="btn sm" data-sub-clear>Cerca in tutta la struttura</button>`);
+  const altri = otherProfileHits(q);
+  if(altri.length) parts.push(`<br><span style="display:inline-block;margin-top:8px">Il termine però compare in ${
+    altri.map(a=>`<button class="btn sm" data-switch-prof="${a.k}">${esc(a.nome)} · ${a.n}</button>`).join(" ")
+  }</span>`);
+  return `<p class="hint">${parts.join(" ")}</p>`;
 }
 
 /* ============================================================
@@ -861,7 +978,7 @@ function openDrawer(kind, rec, isNew, prefill){
     : (kind==="risk" ? "Rischio "+editing.record.id : "Opportunità "+editing.record.id);
   $("#d-sub").textContent = `ID ${editing.record.id} · ${kind==="risk"?"Registro rischi":"Registro opportunità"}`;
   $("#d-delete").style.display = isNew ? "none" : "";
-  renderPhases(); renderPane();
+  renderPane();
   $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
   $("#scrim").classList.add("on");
 }
@@ -869,19 +986,66 @@ function closeDrawer(){
   $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true");
   $("#scrim").classList.remove("on"); editing = null;
 }
+/* Ogni fase dichiara la domanda a cui risponde e quando è completa: il rail
+   può così mostrare a che punto sei, invece di sembrare cinque schede uguali. */
+const STEPS = [
+  {domanda:"Di che rischio si tratta, e chi se ne occupa?",
+   colonne:"ID · Discipline · Description · Status · Owner",
+   fatto:r=>!!String(r.desc||"").trim()},
+  {domanda:"Quanto costa se accade, prima e dopo la mitigazione?",
+   colonne:"Unmanaged Impact · Managed Impact · Trigger Date",
+   fatto:r=>(r.unm||0)>0 || (r.man||0)>0},
+  {domanda:"Quanto è probabile, e quanto pesa su una scala 1–5?",
+   colonne:"Schedule Impact · Cost Impact · Probability · RO Rank",
+   fatto:r=>!!r.prob && (!!r.sched || !!r.cost)},
+  {domanda:"Cosa facciamo per gestirlo?",
+   colonne:"Strategy Category · Strategy Description",
+   fatto:r=>!!r.strat},
+  {domanda:"Quanto va già a budget, e quanto resta da accantonare?",
+   colonne:"Direct Cost · Retained as Contingency · Calculated Contingency",
+   fatto:()=>true, opzionale:true}
+];
+
 function renderPhases(){
-  $("#d-phases").innerHTML = PHASES_IT.map((p,i)=>
-    `<button class="phase" data-phase="${i}" aria-current="${i===phase}"><span class="pn">${i+1}</span>${p}</button>`).join("");
+  const r = editing.record;
+  $("#d-phases").innerHTML = PHASES_IT.map((p,i)=>{
+    const done = STEPS[i].fatto(r);
+    const state = i===phase ? "current" : done ? "done" : "todo";
+    return `<button class="phase ${state}" data-phase="${i}" aria-current="${i===phase}"
+      title="${esc(STEPS[i].domanda)}"><span class="pn">${done&&i!==phase?"✓":i+1}</span>${p}</button>`;
+  }).join("");
 }
-function calcboxHTML(r, isRisk){
+
+/* L'esito calcolato resta sempre a vista, non solo nelle fasi che lo producono:
+   è il motivo per cui si compila il registro. */
+function renderOutcome(){
+  const r = editing.record, isRisk = editing.kind==="risk";
   const rank = roRank(r), b = band(rank);
-  return `<div class="calcbox" data-calcbox>
-    <div class="item"><div class="k">RO Rank</div><div class="v">${rank!=null?`<span class="rank b${b}"><span class="glyph">${BAND_GLYPH[b]}</span>${rank}</span>`:"—"}</div></div>
-    <div class="item"><div class="k">Banda</div><div class="v" style="font-size:14px">${rank!=null?BAND_LABEL[b]:"—"}</div></div>
-    <div class="item"><div class="k">${isRisk?"Contingency calcolata":"Offset calcolato"}</div><div class="v" style="font-size:15px">${fmt(calcContingency(r))}</div></div>
-    <div class="item"><div class="k">Fattore probabilità</div><div class="v" style="font-size:15px">${r.prob?(PROB_FACTOR[r.prob]*100)+"%":"—"}</div></div>
-  </div>`;
+  $("#d-outcome").innerHTML = `
+    <div class="item"><div class="k">RO Rank</div><div class="v">${
+      rank!=null?`<span class="rank b${b}"><span class="glyph">${BAND_GLYPH[b]}</span>${rank}</span>`
+      :`<span class="pending">in attesa della fase 3</span>`}</div></div>
+    <div class="item"><div class="k">Banda</div><div class="v sm">${rank!=null?BAND_LABEL[b]:"—"}</div></div>
+    <div class="item"><div class="k">${isRisk?"Contingency calcolata":"Offset calcolato"}</div><div class="v sm">${fmt(calcContingency(r))}</div></div>
+    <div class="item"><div class="k">Fattore probabilità</div><div class="v sm">${r.prob?(PROB_FACTOR[r.prob]*100)+"%":"—"}</div></div>`;
 }
+
+/* Dice cosa manca prima di salvare, invece di lasciarlo scoprire dopo. */
+function renderMissing(){
+  const r = editing.record;
+  const gaps = STEPS.map((s,i)=>({i, s})).filter(x=>!x.s.opzionale && !x.s.fatto(r));
+  const el = $("#d-missing");
+  if(!gaps.length){
+    el.className = "d-missing ok";
+    el.innerHTML = `<span class="glyph">✓</span> Voce completa: puoi salvarla.`;
+    return;
+  }
+  el.className = "d-missing";
+  el.innerHTML = `<span class="glyph">○</span> Manca: ` + gaps.map(x=>
+    `<button class="lnk" data-phase="${x.i}">${x.i+1}. ${PHASES_IT[x.i]}</button>`).join(" · ")
+    + ` <span class="muted">— puoi salvare comunque e completarla dopo.</span>`;
+}
+
 function costSuggestHTML(r){
   const sugg = suggestCostImpact(r.man);
   if(!sugg) return "";
@@ -892,8 +1056,8 @@ function costSuggestHTML(r){
    mentre l'utente scrive gli farebbe perdere il fuoco a ogni tasto. */
 function refreshDerived(){
   if(!editing) return;
-  const r = editing.record, isRisk = editing.kind==="risk";
-  $$("#d-body [data-calcbox]").forEach(el=>{ el.outerHTML = calcboxHTML(r, isRisk); });
+  const r = editing.record;
+  renderOutcome(); renderPhases(); renderMissing();
   const sg = document.querySelector("#d-body [data-cost-suggest]");
   if(sg) sg.innerHTML = costSuggestHTML(r);
   const cc = document.querySelector("#d-body [data-calc-contingency]");
@@ -904,10 +1068,17 @@ function renderPane(){
   const r = editing.record, isRisk = editing.kind==="risk";
   const STRATS = isRisk ? RISK_STRATEGIES : OPP_STRATEGIES;
   const s = costScale();
-  const rank = roRank(r), b = band(rank);
-  const sugg = suggestCostImpact(r.man);
 
-  const calcbox = calcboxHTML(r, isRisk);
+  renderOutcome(); renderPhases(); renderMissing();
+  $("#d-back").disabled = phase===0;
+  $("#d-next").disabled = phase===STEPS.length-1;
+  $("#d-next").textContent = `Avanti: ${PHASES_IT[Math.min(phase+1,STEPS.length-1)]} →`;
+
+  const intro = `<header class="stephead">
+    <div class="n">Fase ${phase+1} di ${STEPS.length} · ${esc(PHASES[phase])}</div>
+    <h4>${esc(STEPS[phase].domanda)}</h4>
+    <div class="cols">Compila: ${esc(STEPS[phase].colonne)}</div>
+  </header>`;
 
   const panes = [
     // 1. Identify
@@ -922,7 +1093,7 @@ function renderPane(){
           <select data-f="status">${["Open","Closed","On hold"].map(o=>`<option${o===r.status?" selected":""}>${o}</option>`).join("")}</select></div>
         <div class="field"><label>Owner</label><input data-f="owner" value="${esc(r.owner)}" placeholder="Iniziali del responsabile"></div>
       </div>
-      <p class="hint">Suggerimento: usa la <b>Guida RBS</b> per partire da una delle ${GUIDANCE.length} voci di checklist invece che da un foglio bianco.</p>
+      <p class="hint">Suggerimento: invece del foglio bianco, parti da una delle ${LIB.length} voci della struttura <b>${esc((RBS_PROFILES[project.rbs]||RBS_PROFILES["epci-generale"]).nome)}</b> nella Guida RBS.</p>
     </div>`,
     // 2. Evaluate
     `<div class="pane on">
@@ -939,7 +1110,6 @@ function renderPane(){
     </div>`,
     // 3. Prioritize & Rank
     `<div class="pane on">
-      ${calcbox}
       <div class="grid3">
         <div class="field"><label>Impatto schedule</label>
           <select data-f="sched"><option value="0">—</option>${[1,2,3,4,5].map(i=>`<option value="${i}"${r.sched===i?" selected":""}>${i} · ${SCHED_SCALE[i]}</option>`).join("")}</select></div>
@@ -961,7 +1131,6 @@ function renderPane(){
     </div>`,
     // 5. Cost allocation
     `<div class="pane on">
-      ${calcbox}
       <div class="grid2">
         <div class="field"><label>${isRisk?"Incluso come costo diretto":"Ottenuto come risparmio diretto"} <span class="src">/ ${isRisk?"Included As Direct Cost":"Achieved As Direct Savings"}</span></label><input type="number" data-f="direct" value="${r.direct||''}" placeholder="0"></div>
         <div class="field"><label>${isRisk?"Trattenuto come contingency":"Offset di contingency"} <span class="src">/ ${isRisk?"Retained as Contingency":"Contingency Offset"}</span></label><input type="number" data-f="cont" value="${r.cont||''}" placeholder="0"></div>
@@ -970,7 +1139,7 @@ function renderPane(){
       <p class="hint">Impatto gestito × punto alto della fascia di probabilità (${r.prob?PROB_FACTOR[r.prob]*100+"%":"—"}) − quota già a costo diretto. Non si edita.</p>
     </div>`
   ];
-  $("#d-body").innerHTML = panes[phase];
+  $("#d-body").innerHTML = intro + panes[phase];
 }
 
 /* ============================================================
@@ -1137,6 +1306,8 @@ function syncProjectForm(){
   $("#p-by").value       = project.by;
   $("#p-value").value    = project.value;
   $("#p-currency").value = project.currency;
+  if(!RBS_PROFILES[project.rbs]) project.rbs = "epci-generale";
+  $("#p-rbs").value = project.rbs;
 }
 
 window.addEventListener("beforeunload", e=>{
@@ -1190,15 +1361,25 @@ document.addEventListener("click", e=>{
     else renderTable("risk");
     return;
   }
-  const ph = e.target.closest(".phase");
-  if(ph){ phase = +ph.dataset.phase; renderPhases(); renderPane(); return; }
+  const ph = e.target.closest("[data-phase]");
+  if(ph && editing){ phase = +ph.dataset.phase; renderPane(); return; }
 
   const sub = e.target.closest("#rbs-nav button");
   if(sub){ activeSub = sub.dataset.sub || null; renderRBS(); return; }
 
+  if(e.target.closest("[data-sub-clear]")){ activeSub = null; renderRBS(); return; }
+
+  const sw = e.target.closest("[data-switch-prof]");
+  if(sw){
+    project.rbs = sw.dataset.switchProf; activeSub = null;
+    renderRBS(); touch();
+    toast(`Struttura RBS: ${RBS_PROFILES[project.rbs].nome}`);
+    return;
+  }
+
   const add = e.target.closest("[data-add-guidance]");
   if(add){
-    const g = GUIDANCE[+add.dataset.addGuidance];
+    const g = LIB[+add.dataset.addGuidance];
     show("rischi");
     openDrawer("risk", null, true, {desc:g.title, notes:g.description, disc:g.subcategory.replace(/^[\d.]+\s*/,"")});
     return;
@@ -1228,6 +1409,8 @@ $("#d-body").addEventListener("input", e=>{
 
 $("#add-risk").addEventListener("click", ()=>openDrawer("risk", null, true));
 $("#add-opp").addEventListener("click", ()=>openDrawer("opp", null, true));
+$("#d-back").addEventListener("click", ()=>{ if(phase>0){ phase--; renderPane(); } });
+$("#d-next").addEventListener("click", ()=>{ if(phase<STEPS.length-1){ phase++; renderPane(); } });
 $("#d-close").addEventListener("click", closeDrawer);
 $("#d-cancel").addEventListener("click", closeDrawer);
 $("#scrim").addEventListener("click", closeDrawer);
@@ -1248,7 +1431,21 @@ $("#d-delete").addEventListener("click", ()=>{
   if(i>-1) data.splice(i,1);
   closeDrawer(); renderAll(); touch(); toast(`Voce ${record.id} eliminata`);
 });
-$("#f-g-q").addEventListener("input", renderRBSItems);
+$("#f-g-q").addEventListener("input", ()=>{
+  // Chi scrive nella casella si aspetta di cercare in tutta la struttura:
+  // il paragrafo aperto smette di restringere e torna selezionabile dopo.
+  if($("#f-g-q").value.trim()) activeSub = null;
+  renderRBS();
+});
+$("#f-g-only").addEventListener("change", ()=>{ activeSub = null; renderRBS(); });
+["#f-rbs-prof","#p-rbs"].forEach(sel=>{
+  $(sel).addEventListener("change", e=>{
+    project.rbs = e.target.value;
+    activeSub = null;
+    renderRBS(); renderProfileSelect(); touch();
+    toast(`Struttura RBS: ${RBS_PROFILES[project.rbs].nome}`);
+  });
+});
 
 $("#savebar").addEventListener("click", e=>{
   const b = e.target.closest("[data-save]"); if(!b) return;

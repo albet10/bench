@@ -1,0 +1,118 @@
+{
+  "epci-generale": {
+    "nome": "EPCI generale",
+    "sottotitolo": "Le 242 voci del template B&W, senza aggiunte",
+    "extra": []
+  },
+
+  "wte-fgt": {
+    "nome": "Termovalorizzazione e trattamento fumi",
+    "sottotitolo": "WtE, linea fumi, caldaia a recupero, garanzie emissive",
+    "extra": [
+      {"gruppo": "P.1 Emissioni e autorizzazioni", "title": "Superamento dei limiti emissivi in continuo", "description": "Il rischio che i valori misurati dallo SME superino i limiti dell'AIA ai sensi del D.Lgs. 152/06, con fermata della linea, penali o prescrizioni dell'autorità."},
+      {"gruppo": "P.1 Emissioni e autorizzazioni", "title": "Scostamento dalle BAT conclusions applicabili", "description": "Il rischio che il progetto non rispetti le migliori tecniche disponibili del BREF di settore, obbligando a modifiche impiantistiche dopo l'aggiudicazione."},
+      {"gruppo": "P.1 Emissioni e autorizzazioni", "title": "Taratura QAL2 / verifica QAL3 non conclusa al RFSU", "description": "Il rischio che la qualificazione del sistema di monitoraggio emissioni non sia completata nei tempi, bloccando l'avvio commerciale anche a impianto meccanicamente pronto."},
+      {"gruppo": "P.1 Emissioni e autorizzazioni", "title": "Stoccaggio reagenti ammoniacali e soglie Seveso", "description": "Il rischio che le quantità di ammoniaca o urea stoccate facciano scattare obblighi Seveso o classificazioni ATEX non previsti in offerta."},
+      {"gruppo": "P.2 Processo e garanzie", "title": "Efficienza di abbattimento NOx sotto garanzia", "description": "Il rischio che il sistema SNCR o SCR non raggiunga la resa garantita, con consumo di reagente superiore o necessità di integrare stadi aggiuntivi."},
+      {"gruppo": "P.2 Processo e garanzie", "title": "Consumo reagenti oltre il garantito", "description": "Il rischio che calce, bicarbonato, carboni attivi o urea siano consumati in quantità superiore al dato garantito, generando penali sui costi operativi."},
+      {"gruppo": "P.2 Processo e garanzie", "title": "Variabilità del PCI del rifiuto", "description": "Il rischio che il potere calorifico reale si collochi fuori dal diagramma di combustione contrattuale, rendendo non dimostrabili le prestazioni garantite."},
+      {"gruppo": "P.2 Processo e garanzie", "title": "Disponibilità annua inferiore al garantito", "description": "Il rischio che le ore di marcia equivalenti restino sotto il valore contrattuale per fermate non programmate, con penali di disponibilità."},
+      {"gruppo": "P.2 Processo e garanzie", "title": "Prove prestazionali condizionate dal rifiuto disponibile", "description": "Il rischio che il performance test slitti perché il rifiuto conferito non rientra nelle specifiche di prova, prolungando il periodo di responsabilità del fornitore."},
+      {"gruppo": "P.3 Materiali e durata", "title": "Corrosione da cloro sui banchi di scambio", "description": "Il rischio che la corrosione ad alta temperatura su evaporatore e surriscaldatore ecceda le ipotesi di progetto, anticipando sostituzioni e fermate."},
+      {"gruppo": "P.3 Materiali e durata", "title": "Fouling delle superfici di scambio oltre le ipotesi", "description": "Il rischio che lo sporcamento riduca il recupero termico sotto il garantito e imponga pulizie più frequenti del previsto."},
+      {"gruppo": "P.3 Materiali e durata", "title": "Vita utile e perdita di carico delle maniche filtranti", "description": "Il rischio che le maniche si intasino o si degradino prima del termine garantito, con incremento del consumo elettrico del ventilatore e costi di sostituzione."},
+      {"gruppo": "P.3 Materiali e durata", "title": "Caratterizzazione e destino dei residui solidi", "description": "Il rischio che ceneri pesanti e prodotti sodici di reazione risultino classificati diversamente dal previsto, cambiando i costi di smaltimento a carico del progetto."},
+      {"gruppo": "P.3 Materiali e durata", "title": "Interfaccia con fossa e linea di ricezione rifiuti", "description": "Il rischio che il confine di fornitura verso l'area di conferimento non sia definito, generando varianti su carriponte, portoni e sistemi antincendio."}
+    ]
+  },
+
+  "caldaie-whr": {
+    "nome": "Caldaie a vapore e recupero termico",
+    "sottotitolo": "HRSG, WHR, insiemi a pressione, qualifiche di saldatura",
+    "extra": [
+      {"gruppo": "P.1 Conformità PED", "title": "Classificazione dell'insieme a pressione", "description": "Il rischio che la categoria PED 2014/68/UE risultante dall'analisi sia superiore a quella ipotizzata in offerta, con moduli di valutazione più onerosi."},
+      {"gruppo": "P.1 Conformità PED", "title": "Tempi di intervento dell'organismo notificato", "description": "Il rischio che la disponibilità dell'ON per ispezioni e rilascio della dichiarazione di conformità non si allinei al programma di officina."},
+      {"gruppo": "P.1 Conformità PED", "title": "Denuncia di messa in servizio e verifiche di legge", "description": "Il rischio che la pratica presso l'ente competente non sia conclusa alla data di avviamento, impedendo l'esercizio dell'attrezzatura."},
+      {"gruppo": "P.2 Fabbricazione e controlli", "title": "Qualifiche di saldatura non disponibili alla data di officina", "description": "Il rischio che WPS, WPQR o qualifiche dei saldatori manchino all'avvio della fabbricazione, fermando la produzione o imponendo qualifiche in emergenza."},
+      {"gruppo": "P.2 Fabbricazione e controlli", "title": "Estensione dei controlli non distruttivi oltre l'ITP", "description": "Il rischio che l'esito dei CND imponga ripetizioni e riparazioni oltre la percentuale prevista nell'Inspection and Test Plan."},
+      {"gruppo": "P.2 Fabbricazione e controlli", "title": "Trattamento termico post-saldatura", "description": "Il rischio che i tempi di forno per il PWHT, o la mancanza di forni di dimensione adeguata, condizionino la sequenza di fabbricazione."},
+      {"gruppo": "P.2 Fabbricazione e controlli", "title": "Prova idraulica: luogo, logistica e acqua", "description": "Il rischio che la prova in officina o in sito richieda volumi d'acqua, scarichi o sollevamenti non previsti, con impatto su tempi e costi."},
+      {"gruppo": "P.3 Esercizio e interfacce", "title": "Dilatazioni termiche e sistema di supporti", "description": "Il rischio che la verifica di flessibilità evidenzi carichi non compatibili con le strutture, imponendo molle, guide o rinforzi aggiuntivi."},
+      {"gruppo": "P.3 Esercizio e interfacce", "title": "Chimica dell'acqua alimento fuori specifica", "description": "Il rischio che il condizionamento non rispetti i valori di progetto, con depositi, corrosione e contestazioni sulla garanzia dei fasci tubieri."},
+      {"gruppo": "P.3 Esercizio e interfacce", "title": "Efficacia dei soffiatori di fuliggine", "description": "Il rischio che la pulizia in marcia non sia sufficiente o consumi più vapore del previsto, riducendo il recupero netto."},
+      {"gruppo": "P.3 Esercizio e interfacce", "title": "Interfaccia vapore con l'utenza esistente", "description": "Il rischio che pressione, portata o qualità del vapore richiesti dall'utenza differiscano dai dati di gara, imponendo riduzione o condizionamento."}
+    ]
+  },
+
+  "oil-gas": {
+    "nome": "Oil & Gas e petrolchimico",
+    "sottotitolo": "ATEX, HAZOP, SIL, turnaround, materiali speciali",
+    "extra": [
+      {"gruppo": "P.1 Sicurezza di processo", "title": "Classificazione delle aree ATEX", "description": "Il rischio che la classificazione ai sensi della 2014/34/UE estenda le zone pericolose oltre l'ipotesi di offerta, cambiando la selezione di apparecchi elettrici e strumenti."},
+      {"gruppo": "P.1 Sicurezza di processo", "title": "Modifiche generate dall'HAZOP", "description": "Il rischio che le azioni emerse dall'HAZOP arrivino dopo il congelamento del progetto, con rilavorazioni su P&ID, layout e ordini già emessi."},
+      {"gruppo": "P.1 Sicurezza di processo", "title": "Verifica SIL delle funzioni strumentate", "description": "Il rischio che il livello di integrità richiesto secondo IEC 61511 imponga ridondanze, logiche o prove periodiche non quotate."},
+      {"gruppo": "P.1 Sicurezza di processo", "title": "Interfaccia con blowdown e torcia esistenti", "description": "Il rischio che la capacità residua del sistema di scarico di emergenza esistente non sia sufficiente per la nuova unità."},
+      {"gruppo": "P.2 Finestre operative", "title": "Finestra di turnaround non spostabile", "description": "Il rischio che le attività che richiedono impianto fermo non entrino nella fermata programmata, con rinvio di un intero ciclo produttivo."},
+      {"gruppo": "P.2 Finestre operative", "title": "Permit to work e gas test sulla produttività", "description": "Il rischio che i tempi di emissione dei permessi e le misure di gas riducano le ore utili di lavoro rispetto alla produttività stimata."},
+      {"gruppo": "P.2 Finestre operative", "title": "Assistenza specialistica dei vendor in sito", "description": "Il rischio che la disponibilità dei tecnici del costruttore per avviamento e messa a punto non coincida con la finestra operativa, con costi di attesa."},
+      {"gruppo": "P.3 Materiali", "title": "Lead time dei materiali in lega e cladding", "description": "Il rischio che acciai legati, leghe di nichel o rivestimenti abbiano tempi di approvvigionamento incompatibili con il programma."},
+      {"gruppo": "P.3 Materiali", "title": "Positive Material Identification in ricevimento", "description": "Il rischio che i controlli PMI rilevino materiali difformi, con sostituzioni, contenziosi col fornitore e ritardi di montaggio."},
+      {"gruppo": "P.3 Materiali", "title": "Preservazione dei materiali in sito", "description": "Il rischio che lunghi periodi di stoccaggio senza preservazione adeguata degradino apparecchiature e strumenti prima dell'installazione."},
+      {"gruppo": "P.3 Materiali", "title": "Flange management e prove di tenuta", "description": "Il rischio che serraggi controllati e test di tenuta su un numero elevato di giunzioni richiedano risorse e tempi non previsti prima del RFSU."}
+    ]
+  },
+
+  "revamping": {
+    "nome": "Revamping su impianto in esercizio",
+    "sottotitolo": "Tie-in, interferenze con la produzione, fermate, bonifiche",
+    "extra": [
+      {"gruppo": "P.1 Stato di fatto", "title": "As-built non affidabili", "description": "Il rischio che la documentazione esistente non corrisponda allo stato reale, con riprogettazione in corso d'opera e varianti di montaggio."},
+      {"gruppo": "P.1 Stato di fatto", "title": "Rilievi dimensionali tardivi o incompleti", "description": "Il rischio che il laser scanning o i rilievi manuali arrivino dopo l'emissione dei costruttivi, generando interferenze scoperte in sito."},
+      {"gruppo": "P.1 Stato di fatto", "title": "Capacità portante di strutture e fondazioni esistenti", "description": "Il rischio che le verifiche sulle strutture esistenti impongano rinforzi non previsti per accogliere i nuovi carichi."},
+      {"gruppo": "P.1 Stato di fatto", "title": "Stato reale delle apparecchiature da riutilizzare", "description": "Il rischio che componenti destinati al riutilizzo risultino non idonei all'ispezione, trasformando un recupero in una fornitura nuova."},
+      {"gruppo": "P.2 Convivenza con l'esercizio", "title": "Individuazione, isolamento e bonifica dei tie-in", "description": "Il rischio che i punti di collegamento su linee esistenti richiedano isolamenti, lavaggi e certificazioni più onerosi del previsto."},
+      {"gruppo": "P.2 Convivenza con l'esercizio", "title": "Interferenze con l'attività produttiva del committente", "description": "Il rischio che il coordinamento richiesto dal D.Lgs. 81/08, con DUVRI e presenza del CSE, riduca le finestre e la produttività di montaggio."},
+      {"gruppo": "P.2 Convivenza con l'esercizio", "title": "Fermata più corta del necessario", "description": "Il rischio che la durata di fermata concessa dall'esercizio non copra le attività in percorso critico, imponendo turni aggiuntivi o rinvii."},
+      {"gruppo": "P.2 Convivenza con l'esercizio", "title": "Spazi di manovra e accessi per il sollevamento", "description": "Il rischio che gli ingombri dell'impianto in marcia impediscano il posizionamento dei mezzi previsto nel piano di montaggio."},
+      {"gruppo": "P.3 Rimozioni e autorizzazioni", "title": "Presenza di amianto o materiali da bonificare", "description": "Il rischio che la rimozione di coibentazioni o strutture esistenti richieda piani di bonifica, ditte specializzate e tempi non quotati."},
+      {"gruppo": "P.3 Rimozioni e autorizzazioni", "title": "Smontaggi e smaltimento delle parti rimosse", "description": "Il rischio che oneri di demolizione, trasporto e smaltimento del rimosso restino a carico del fornitore senza essere stati valorizzati."},
+      {"gruppo": "P.3 Rimozioni e autorizzazioni", "title": "Autorizzazioni di modifica dell'impianto esistente", "description": "Il rischio che la modifica attivi un aggiornamento dell'AIA o nuove verifiche di legge sull'esistente, con tempi fuori dal controllo del progetto."}
+    ]
+  },
+
+  "sito-estero": {
+    "nome": "Montaggio in sito estero",
+    "sottotitolo": "Local content, certificazioni locali, dogane, trasporti",
+    "extra": [
+      {"gruppo": "P.1 Conformità locale", "title": "Certificazione locale delle opere e del personale", "description": "Il rischio che la normativa del paese imponga la certificazione di opere e saldatori da parte di enti locali, come la FMV ungherese, con costi e presenze non previsti in offerta."},
+      {"gruppo": "P.1 Conformità locale", "title": "Quota di local content imposta", "description": "Il rischio che contratto o normativa impongano una quota minima di fornitura o manodopera locale, limitando la catena di fornitura ottimale."},
+      {"gruppo": "P.1 Conformità locale", "title": "Lingua della documentazione e delle procedure HSE", "description": "Il rischio che documenti, cartellonistica e procedure di sicurezza debbano essere tradotti e approvati localmente prima dell'inizio dei lavori."},
+      {"gruppo": "P.1 Conformità locale", "title": "Assicurazioni e fideiussioni locali", "description": "Il rischio che le garanzie debbano essere emesse da istituti locali o estese oltre la durata prevista, con costi finanziari aggiuntivi."},
+      {"gruppo": "P.2 Personale e subappalto", "title": "Permessi di lavoro, visti e distacco del personale", "description": "Il rischio che le pratiche di distacco e ingresso del personale trasfertista richiedano tempi non compatibili con la mobilitazione."},
+      {"gruppo": "P.2 Personale e subappalto", "title": "Qualificazione e produttività dei subappaltatori locali", "description": "Il rischio che la resa effettiva della manodopera locale sia inferiore a quella assunta nel preventivo di montaggio."},
+      {"gruppo": "P.2 Personale e subappalto", "title": "Calendario lavorativo e festività locali", "description": "Il rischio che festività, ferie collettive e orari di lavoro del paese riducano le giornate utili rispetto al programma."},
+      {"gruppo": "P.2 Personale e subappalto", "title": "Fiscalità indiretta e stabile organizzazione", "description": "Il rischio che la permanenza del cantiere configuri una stabile organizzazione, con obblighi fiscali e contributivi non valorizzati."},
+      {"gruppo": "P.3 Logistica", "title": "Dogane, dazi e tempi di sdoganamento", "description": "Il rischio che le pratiche doganali trattengano materiali in frontiera, bloccando attività di montaggio già mobilitate."},
+      {"gruppo": "P.3 Logistica", "title": "Trasporti eccezionali e permessi di percorso", "description": "Il rischio che i colli fuori sagoma richiedano permessi, scorte o adeguamenti di percorso con tempi e costi superiori al previsto."},
+      {"gruppo": "P.3 Logistica", "title": "Disponibilità dei mezzi di sollevamento sul mercato locale", "description": "Il rischio che gru di portata adeguata non siano reperibili nelle date previste, o a tariffe superiori a quelle di preventivo."},
+      {"gruppo": "P.3 Logistica", "title": "Qualità dei materiali di consumo acquistati in loco", "description": "Il rischio che consumabili approvvigionati localmente non rispettino le specifiche, con rilavorazioni e contestazioni in collaudo."}
+    ]
+  },
+
+  "civile-infra": {
+    "nome": "Opere civili e infrastrutture di impianto",
+    "sottotitolo": "Fondazioni, terreni, permessi edilizi, interfaccia con il montaggio",
+    "extra": [
+      {"gruppo": "P.1 Terreno e fondazioni", "title": "Caratterizzazione geotecnica insufficiente", "description": "Il rischio che le indagini disponibili in gara non rappresentino il terreno reale, con cambio di tipologia fondazionale dopo l'aggiudicazione."},
+      {"gruppo": "P.1 Terreno e fondazioni", "title": "Presenza di acqua di falda e aggottamenti", "description": "Il rischio che la quota di falda imponga sistemi di aggottamento o impermeabilizzazione non previsti negli scavi."},
+      {"gruppo": "P.1 Terreno e fondazioni", "title": "Bonifica bellica o ritrovamenti archeologici", "description": "Il rischio che gli scavi attivino procedure di bonifica o sorveglianza archeologica, con sospensioni non imputabili al fornitore ma a carico del programma."},
+      {"gruppo": "P.1 Terreno e fondazioni", "title": "Sottoservizi esistenti non mappati", "description": "Il rischio che reti interrate non documentate emergano in corso di scavo, imponendo deviazioni e fermi."},
+      {"gruppo": "P.2 Autorizzazioni", "title": "Rilascio del titolo edilizio e prescrizioni", "description": "Il rischio che permesso di costruire o SCIA arrivino con prescrizioni che modificano opere già progettate."},
+      {"gruppo": "P.2 Autorizzazioni", "title": "Deposito del calcolo strutturale e collaudo statico", "description": "Il rischio che le pratiche strutturali presso l'ente competente condizionino l'inizio delle opere o il loro collaudo finale."},
+      {"gruppo": "P.3 Interfaccia con il montaggio", "title": "Tolleranze dei tirafondi rispetto alle carpenterie", "description": "Il rischio che gli scostamenti sui piani di posa impediscano il montaggio diretto delle strutture, con ripassi e spessoramenti in sito."},
+      {"gruppo": "P.3 Interfaccia con il montaggio", "title": "Disponibilità delle aree per stoccaggio e premontaggio", "description": "Il rischio che le superfici concesse in sito non bastino per il prefabbricato, imponendo aree esterne a noleggio e doppie movimentazioni."},
+      {"gruppo": "P.3 Interfaccia con il montaggio", "title": "Consegna delle fondazioni in ritardo sul montaggio", "description": "Il rischio che le opere civili non liberino le aree alle date previste, mettendo in attesa squadre e mezzi già mobilitati."},
+      {"gruppo": "P.3 Interfaccia con il montaggio", "title": "Viabilità di cantiere e portanza delle piste", "description": "Il rischio che le piste non reggano i carichi dei mezzi di sollevamento, con rifacimenti e piastre di ripartizione non quotate."}
+    ]
+  }
+}

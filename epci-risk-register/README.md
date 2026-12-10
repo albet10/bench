@@ -9,13 +9,69 @@ template *B&W Project Management Risk and Opportunity Register* (rev. Sisecam, 1
 
 | File | Cosa contiene |
 |---|---|
-| `mockup.html` | Sorgente unico, con `__GUIDANCE_JSON__` come segnaposto dei dati checklist |
+| `mockup.html` | Sorgente unico, con i segnaposto `__GUIDANCE_JSON__` e `__RBS_PROFILES_JSON__` |
 | `guidance.json` | Le 242 voci della *Guidance List* estratte dal workbook |
-| `build.py` | Inietta la checklist e produce le due uscite qui sotto |
+| `rbs-profiles.json` | I profili RBS per tipologia di commessa |
+| `build.py` | Inietta i dati e produce le due uscite qui sotto |
 | `mockup.build.html` | Corpo per l'Artifact di anteprima |
 | `risk-register.html` | **File standalone auto-salvante**, da aprire dal disco |
 
 Per rigenerare le build: `python3 build.py`
+
+## Tipografia — due voci, non una
+
+Il registro parla con due famiglie, e la divisione porta significato invece che
+decorazione:
+
+- **Sans** per la voce dell'applicazione: titoli, spiegazioni, etichette dei campi,
+  nomi di colonna, navigazione, pulsanti, didascalie dei numeri.
+- **Mono** per il contenuto del registro: ciò che scrivi nei campi, gli ID, le date,
+  gli importi, i punteggi, i valori calcolati.
+
+Da qui discende un dettaglio meno ovvio: le descrizioni della Guida RBS sono in
+sans perché *spiegano*, mentre la descrizione che scrivi tu su un rischio è in mono
+perché *è il registro*. Due testi simili, ruoli diversi, e si distinguono a colpo
+d'occhio.
+
+I glifi geometrici di stato (`○ ◑ ●`) restano sempre in mono: nel sans di sistema
+non esistono e ripiegherebbero su un carattere diverso.
+
+## Struttura RBS per tipologia di commessa
+
+La struttura attiva è sempre **le 242 voci del template** più le voci specifiche del
+profilo scelto. Ogni voce porta la sua provenienza — `template` o `profilo` — così la
+tracciabilità al file sorgente non si perde.
+
+| Profilo | Voci aggiunte | Ancoraggio |
+|---|---|---|
+| EPCI generale | 0 | solo template |
+| Termovalorizzazione e trattamento fumi | 14 | D.Lgs. 152/06, BAT/BREF, QAL2-QAL3 |
+| Caldaie a vapore e recupero termico | 11 | PED 2014/68/UE, WPS/WPQR, ITP, PWHT |
+| Oil & Gas e petrolchimico | 11 | ATEX 2014/34/UE, HAZOP, IEC 61511, PMI |
+| Revamping su impianto in esercizio | 11 | D.Lgs. 81/08, DUVRI, tie-in, bonifiche |
+| Montaggio in sito estero | 12 | local content, certificazioni locali, dogane |
+| Opere civili e infrastrutture | 10 | geotecnica, titolo edilizio, collaudo statico |
+
+Il profilo è un dato di progetto: viaggia nel file salvato insieme al registro.
+
+La ricerca lavora su **tutta la struttura**, non sul paragrafo aperto: digitare
+azzera la selezione del paragrafo e i conteggi del menu di sinistra mostrano dove
+sono finiti i risultati. Se un termine non esiste nella struttura in uso ma compare
+in un altro profilo, lo stato vuoto lo dice e offre il passaggio, invece di lasciar
+concludere che la voce non esista.
+
+## Inserimento di un rischio
+
+Il pannello segue le cinque fasi del template, ma ora dichiara dove sei e cosa manca:
+
+- ogni fase mostra la **domanda a cui risponde** e le colonne del template che compila;
+- il rail segna le fasi completate con una spunta, così lo stato di avanzamento si legge;
+- l'**esito calcolato** (RO Rank, banda, contingency, fattore di probabilità) resta
+  sempre a vista, anche nelle fasi che non lo producono: è il motivo per cui si
+  compila il registro;
+- in fondo c'è l'elenco di **cosa manca**, con un collegamento diretto alla fase
+  incompleta, e il salvataggio resta sempre possibile perché un registro si compila
+  anche a più riprese.
 
 ## Persistenza — il file si aggiorna da solo
 

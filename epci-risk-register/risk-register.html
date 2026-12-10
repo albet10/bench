@@ -77,7 +77,7 @@
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{margin:0;font-family:var(--mono);font-weight:600;text-wrap:balance}
+h1,h2,h3,h4{margin:0;font-family:var(--sans);font-weight:650;letter-spacing:-.015em;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -86,48 +86,48 @@ button,input,select,textarea{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
 .rail{background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;padding:0 0 16px}
 .brand{padding:18px 16px 14px;border-bottom:1px solid var(--line)}
-.brand .mark{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.brand .name{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:-.01em;margin-top:5px;line-height:1.25}
-.navgroup{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:16px 16px 6px}
-.navitem{display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--ink-2);font-family:var(--mono);font-size:12.5px;border-left:2px solid transparent}
+.brand .mark{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.brand .name{font-family:var(--sans);font-size:15.5px;font-weight:650;letter-spacing:-.02em;margin-top:5px;line-height:1.25}
+.navgroup{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding:16px 16px 6px}
+.navitem{display:flex;align-items:baseline;gap:9px;width:100%;text-align:left;background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--ink-2);font-family:var(--sans);font-size:13px;border-left:2px solid transparent}
 .navitem:hover{background:var(--card-2);color:var(--ink)}
 .navitem[aria-current="true"]{color:var(--ink);border-left-color:var(--accent);background:var(--accent-wash);font-weight:600}
-.navitem .n{font-size:9.5px;color:var(--ink-3);min-width:14px}
+.navitem .n{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);min-width:14px}
 .navitem[aria-current="true"] .n{color:var(--accent)}
-.railfoot{margin-top:auto;padding:14px 16px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--ink-3);line-height:1.6}
+.railfoot{margin-top:auto;padding:14px 16px 0;border-top:1px solid var(--line);font-family:var(--sans);font-size:10px;color:var(--ink-3);line-height:1.6}
 
 main{min-width:0;display:flex;flex-direction:column}
 
 /* ---------- title block (cartiglio) ---------- */
 .titleblock{background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:stretch}
 .tb-cell{padding:9px 16px;border-right:1px solid var(--line-soft);min-width:0}
-.tb-cell .k{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.tb-cell .k{font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .tb-cell .v{font-family:var(--mono);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-cell.grow{flex:1}
 .tb-rank{margin-left:auto;display:flex;align-items:center;gap:10px;padding:9px 16px;border-left:1px solid var(--line-soft)}
-.rankchip{font-family:var(--mono);font-size:11px;background:var(--accent);color:var(--accent-ink);padding:4px 9px;border-radius:2px;font-weight:600;letter-spacing:.04em}
+.rankchip{font-family:var(--sans);font-size:11px;background:var(--accent);color:var(--accent-ink);padding:4px 9px;border-radius:2px;font-weight:600;letter-spacing:.04em}
 
 .view{padding:22px 24px 60px;display:none}
 .view.active{display:block}
 .viewhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
-.viewhead h2{font-size:19px;letter-spacing:-.01em}
-.viewhead p{margin:5px 0 0;color:var(--ink-2);max-width:64ch;font-size:13px}
+.viewhead h2{font-size:22px;letter-spacing:-.022em}
+.viewhead p{margin:6px 0 0;color:var(--ink-2);max-width:64ch;font-size:13.5px;line-height:1.55}
 
 /* ---------- generic ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow)}
 .card-h{padding:11px 14px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card-h h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+.card-h h3{font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
 .card-b{padding:14px}
-.btn{font-family:var(--mono);font-size:12px;padding:7px 13px;border:1px solid var(--line);background:var(--card);border-radius:2px;cursor:pointer;white-space:nowrap}
+.btn{font-family:var(--sans);font-size:12.5px;padding:7px 13px;border:1px solid var(--line);background:var(--card);border-radius:2px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .btn.primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
 .btn.sm{padding:4px 9px;font-size:11px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.field > label{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
-.field .src{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);text-transform:none;letter-spacing:0}
+.field > label{font-family:var(--sans);font-size:11.5px;font-weight:550;letter-spacing:0;color:var(--ink-2)}
+.field .src{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink-3)}
 .field input,.field select,.field textarea{background:var(--card-2);border:1px solid var(--line);border-radius:2px;padding:7px 9px;font-family:var(--mono);font-size:12.5px;width:100%}
-.field textarea{font-family:var(--sans);font-size:13px;resize:vertical;min-height:64px}
+.field textarea{font-family:var(--mono);font-size:12.5px;line-height:1.55;resize:vertical;min-height:64px}
 .field input[readonly]{background:transparent;border-style:dashed;color:var(--ink-2)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
@@ -135,24 +135,24 @@ main{min-width:0;display:flex;flex-direction:column}
 /* ---------- KPI strip ---------- */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
 .kpi{background:var(--card);padding:12px 14px}
-.kpi .k{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .k{font-family:var(--sans);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
 .kpi .v{font-family:var(--mono);font-size:20px;font-weight:600;margin-top:5px;letter-spacing:-.02em}
-.kpi .s{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.kpi .s{font-family:var(--sans);font-size:10.5px;color:var(--ink-3);margin-top:2px}
 
 /* ---------- table ---------- */
 .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow)}
 table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12px}
-thead th{position:sticky;top:0;background:var(--card-2);text-align:left;font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-thead tr.phase th{font-size:9px;letter-spacing:.14em;color:var(--accent);background:var(--card);border-bottom:1px solid var(--line-soft);padding:7px 10px}
+thead th{position:sticky;top:0;background:var(--card-2);font-family:var(--sans);text-align:left;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead tr.phase th{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;color:var(--accent);background:var(--card);border-bottom:1px solid var(--line-soft);padding:7px 10px}
 tbody td{padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
 tbody tr:hover{background:var(--card-2)}
 tbody tr{cursor:pointer}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.desc{font-family:var(--sans);font-size:13px;max-width:34ch;min-width:22ch}
+.desc{font-family:var(--mono);font-size:12px;line-height:1.5;max-width:34ch;min-width:22ch}
 .muted{color:var(--ink-3)}
 .idcell{color:var(--ink-3);font-size:11px}
 
-.pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:2px;border:1px solid var(--line);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:10px;padding:2px 7px;border-radius:2px;border:1px solid var(--line);white-space:nowrap}
 .pill .dot{width:6px;height:6px;border-radius:50%;flex:none}
 .pill.open .dot{background:var(--warning)}
 .pill.closed .dot{background:var(--good)}
@@ -167,14 +167,14 @@ tbody tr{cursor:pointer}
 
 /* ---------- toolbar ---------- */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.toolbar input[type="search"]{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 10px;font-family:var(--mono);font-size:12px;min-width:210px}
-.toolbar select{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 9px;font-family:var(--mono);font-size:12px}
+.toolbar input[type="search"]{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 10px;font-family:var(--sans);font-size:13px;min-width:210px}
+.toolbar select{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 9px;font-family:var(--sans);font-size:12.5px}
 .toolbar .spacer{flex:1}
 
 /* ---------- matrix ---------- */
 .matrixwrap{overflow-x:auto}
 .matrix{border-collapse:separate;border-spacing:2px;font-family:var(--mono)}
-.matrix th{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:4px 6px;background:none;position:static;border:0}
+.matrix th{font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:4px 6px;background:none;position:static;border:0}
 .matrix th.axis{width:22px;text-align:right;padding:0 6px 0 0}
 .matrix th.axistitle{writing-mode:vertical-rl;transform:rotate(180deg);padding:0;width:16px;letter-spacing:.14em}
 .mcell{width:64px;height:48px;border:1px solid var(--line);border-radius:2px;cursor:pointer;padding:4px 6px;text-align:left;background:var(--card-2);position:relative;display:block}
@@ -186,84 +186,113 @@ tbody tr{cursor:pointer}
 .mcell.b4{background:var(--critical-fill)}
 .mcell:hover{border-color:var(--accent)}
 .mcell.on{outline:2px solid var(--accent);outline-offset:1px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-family:var(--sans);font-size:10.5px;color:var(--ink-2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:2px;border:1px solid var(--line);font-style:normal}
 
 /* ---------- bars ---------- */
 .bars{display:flex;flex-direction:column;gap:9px}
-.bar{display:grid;grid-template-columns:120px 1fr 92px;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px}
+.bar{display:grid;grid-template-columns:120px 1fr 92px;align-items:center;gap:10px;font-family:var(--sans);font-size:12.5px}
 .bar .track{height:14px;background:var(--card-2);border-radius:2px;overflow:hidden}
 .bar .fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0}
-.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.bar .val{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 
 /* ---------- guidance ---------- */
 .rbs{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}
 .rbslist{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;box-shadow:var(--shadow)}
-.rbslist button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:8px 12px;font-family:var(--mono);font-size:11.5px;cursor:pointer;color:var(--ink-2)}
+.rbslist button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:8px 12px;font-family:var(--sans);font-size:12.5px;cursor:pointer;color:var(--ink-2)}
 .rbslist button:hover{background:var(--card-2);color:var(--ink)}
 .rbslist button[aria-current="true"]{background:var(--accent-wash);color:var(--ink);font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
-.rbslist .cat{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px 5px;border-bottom:1px solid var(--line-soft)}
-.rbslist .ct{color:var(--ink-3);font-size:10px}
+.rbslist .cat{font-family:var(--sans);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px 5px;border-bottom:1px solid var(--line-soft)}
+.rbslist .ct{font-family:var(--mono);color:var(--ink-3);font-size:10.5px}
 .gitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .gitem{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow)}
 .gitem h4{font-size:12.5px;line-height:1.35}
 .gitem p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
 .gitem .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
-.gitem .ref{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.06em}
+.gitem .ref{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:11px;color:var(--ink-3)}
+.rbslist button.empty{opacity:.4}
+.orig{font-family:var(--sans);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;border-radius:2px;border:1px solid var(--line);font-weight:600}
+.orig.template{color:var(--ink-3)}
+.orig.profilo{color:var(--accent);border-color:var(--accent);background:var(--accent-wash)}
+.profnote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ink-2)}
+.profnote b{color:var(--ink)}
+.check{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.check input{accent-color:var(--accent)}
 
 /* ---------- export ---------- */
 .exportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .filecard{display:flex;flex-direction:column;gap:12px;padding:16px}
-.filecard .ext{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.filecard .ext{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .filecard h3{font-size:15px}
 .filecard ul{margin:0;padding-left:17px;color:var(--ink-2);font-size:13px;display:flex;flex-direction:column;gap:4px}
 .sheettabs{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap}
-.sheettab{font-family:var(--mono);font-size:10px;padding:3px 8px;background:var(--card-2);border:1px solid var(--line);border-bottom-color:transparent;border-radius:2px 2px 0 0;color:var(--ink-2)}
+.sheettab{font-family:var(--sans);font-size:10px;padding:3px 8px;background:var(--card-2);border:1px solid var(--line);border-bottom-color:transparent;border-radius:2px 2px 0 0;color:var(--ink-2)}
 
 /* ---------- drawer ---------- */
 .scrim{position:fixed;inset:0;background:rgba(8,12,16,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--card);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
 .drawer.on{transform:none}
-.drawer header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.drawer header h3{font-size:14px}
-.drawer header .sub{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.drawer > header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.drawer > header h3{font-size:15px}
+.drawer > header .sub{font-family:var(--sans);font-size:10px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
 .phases{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--card-2)}
-.phase{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:9px 13px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);cursor:pointer;white-space:nowrap;letter-spacing:.05em}
+.phase{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:9px 13px;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);cursor:pointer;white-space:nowrap;letter-spacing:.05em}
 .phase:hover{color:var(--ink)}
-.phase[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;background:var(--card)}
-.phase .pn{opacity:.6;margin-right:5px}
+.phase[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:650;background:var(--card)}
+.phase.done{color:var(--ink-2)}
+.phase .pn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:6px;border-radius:50%;border:1px solid var(--line);font-family:var(--mono);font-size:9px;vertical-align:-3px}
+.phase.done .pn{background:var(--good);border-color:var(--good);color:#fff}
+.phase[aria-current="true"] .pn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.d-outcome{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:11px 18px;background:var(--accent-wash);border-bottom:1px solid var(--line)}
+.d-outcome .item .k{font-family:var(--sans);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.d-outcome .item .v{font-family:var(--mono);font-size:17px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+.d-outcome .item .v.sm{font-size:14px}
+.d-outcome .pending{font-family:var(--sans);font-size:11.5px;font-weight:400;color:var(--ink-3)}
+
+.stephead{display:block;padding-bottom:4px;border-bottom:1px solid var(--line-soft)}
+.stephead .n{font-family:var(--sans);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.stephead h4{font-size:15px;margin-top:5px;letter-spacing:-.015em}
+.stephead .cols{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin:6px 0 10px}
+
+.d-missing{padding:9px 18px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:12px;color:var(--ink-2);background:var(--card)}
+.d-missing.ok{color:var(--good)}
+.d-missing .glyph{font-family:var(--mono);margin-right:5px}
+.d-missing .lnk{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled:hover{border-color:var(--line);color:inherit}
 .drawer .body{padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
 .drawer .foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;background:var(--card-2)}
 .pane{display:none;flex-direction:column;gap:14px}
 .pane.on{display:flex}
 .calcbox{background:var(--accent-wash);border:1px solid var(--line);border-radius:3px;padding:12px 13px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.calcbox .item .k{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.calcbox .item .k{font-family:var(--sans);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
 .calcbox .item .v{font-family:var(--mono);font-size:17px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
-.hint{font-size:12px;color:var(--ink-3);font-family:var(--sans);margin:0}
-.scaleref{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;background:var(--card-2);border:1px solid var(--line-soft);border-radius:2px;padding:9px 11px}
-.scaleref b{color:var(--ink);font-weight:600}
+.hint{font-size:12.5px;line-height:1.55;color:var(--ink-3);font-family:var(--sans);margin:0}
+.scaleref{font-family:var(--sans);font-size:11.5px;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;background:var(--card-2);border:1px solid var(--line-soft);border-radius:2px;padding:9px 11px}
+.scaleref b{font-family:var(--mono);color:var(--ink);font-weight:600}
 
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:10px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:all .2s;z-index:60;max-width:min(520px,92vw);text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:13px;padding:10px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:all .2s;z-index:60;max-width:min(520px,92vw);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 .banner{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:2px;padding:11px 14px;margin-bottom:18px;font-size:13px;color:var(--ink-2)}
-.banner b{color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+.banner b{color:var(--ink);font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
 
 /* ---------- barra di salvataggio ---------- */
-.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 24px;background:var(--card-2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px}
+.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 24px;background:var(--card-2);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:12.5px}
 .savebar .state{display:inline-flex;align-items:center;gap:7px}
 .savebar .state .dot{width:7px;height:7px;border-radius:50%;flex:none}
-.savebar .state .glyph{font-size:10px}
+.savebar .state .glyph{font-family:var(--mono);font-size:10px}
 .savebar .state.linked{color:var(--ink)}
 .savebar .state.linked .dot{background:var(--good)}
 .savebar .state.dirty .dot{background:var(--warning)}
 .savebar .state.unlinked{color:var(--ink-2)}
 .savebar .state.unlinked .dot{background:var(--ink-3)}
-.savebar .fname{color:var(--ink-2)}
+.savebar .fname{font-family:var(--mono);color:var(--ink-2)}
 .savebar .spacer{flex:1}
-.recovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 24px;background:var(--accent-wash);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px}
+.recovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 24px;background:var(--accent-wash);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:12.5px}
 
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
@@ -340,11 +369,15 @@ tbody tr{cursor:pointer}
                 </select>
               </div>
             </div>
+            <div class="field">
+              <label>Tipologia di commessa <span class="src">sceglie la struttura RBS usata in identificazione</span></label>
+              <select id="p-rbs"></select>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-h"><h3>Ranking &amp; scale derivate</h3><span class="muted" style="font-family:var(--mono);font-size:10px">calcolato</span></div>
+          <div class="card-h"><h3>Ranking &amp; scale derivate</h3><span class="muted" style="font-size:11px">calcolato</span></div>
           <div class="card-b" style="display:flex;flex-direction:column;gap:14px">
             <div id="rankbands" class="bars"></div>
             <div>
@@ -382,7 +415,7 @@ tbody tr{cursor:pointer}
         <select id="f-risk-disc"></select>
         <select id="f-risk-band"><option value="">Tutte le bande</option><option value="4">Critico (20–25)</option><option value="3">Alto (13–19)</option><option value="2">Medio (6–12)</option><option value="1">Basso (1–5)</option></select>
         <span class="spacer"></span>
-        <span class="muted" style="font-family:var(--mono);font-size:11px" id="risk-count"></span>
+        <span class="muted" style="font-size:12px" id="risk-count"></span>
       </div>
       <div class="tablewrap"><table id="t-risk"></table></div>
     </section>
@@ -402,7 +435,7 @@ tbody tr{cursor:pointer}
         <select id="f-opp-status"><option value="">Tutti gli stati</option><option>Open</option><option>Closed</option><option>On hold</option></select>
         <select id="f-opp-disc"></select>
         <span class="spacer"></span>
-        <span class="muted" style="font-family:var(--mono);font-size:11px" id="opp-count"></span>
+        <span class="muted" style="font-size:12px" id="opp-count"></span>
       </div>
       <div class="tablewrap"><table id="t-opp"></table></div>
     </section>
@@ -412,13 +445,23 @@ tbody tr{cursor:pointer}
       <div class="viewhead">
         <div>
           <h2>Guida RBS — checklist di identificazione</h2>
-          <p>Le <b id="g-total">242</b> voci della <i>Guidance List</i> del template, organizzate per categoria. Servono a non dimenticare rischi tipici EPCI durante la sessione di identificazione.</p>
+          <p><b id="g-total">242</b> voci da scorrere durante la sessione di identificazione, perché un rischio tipico non resti fuori dal registro solo perché nessuno se n'è ricordato.</p>
+        </div>
+        <div class="field" style="min-width:300px;max-width:360px">
+          <label for="f-rbs-prof">Struttura in uso <span class="src">la scegli in base al tipo di commessa</span></label>
+          <select id="f-rbs-prof"></select>
         </div>
       </div>
+      <div class="profnote" id="rbs-profnote"></div>
       <div class="rbs">
         <div class="rbslist" id="rbs-nav"></div>
         <div>
-          <div class="toolbar"><input type="search" id="f-g-q" placeholder="Cerca nella checklist…" style="min-width:260px"><span class="spacer"></span><span class="muted" style="font-family:var(--mono);font-size:11px" id="g-count"></span></div>
+          <div class="toolbar">
+            <input type="search" id="f-g-q" placeholder="Cerca in tutta la struttura…" style="min-width:280px">
+            <label class="check"><input type="checkbox" id="f-g-only"> Solo voci del profilo</label>
+            <span class="spacer"></span>
+            <span class="muted" style="font-size:12px" id="g-count"></span>
+          </div>
           <div class="gitems" id="rbs-items"></div>
         </div>
       </div>
@@ -435,7 +478,7 @@ tbody tr{cursor:pointer}
       <div class="kpis" id="kpi-all"></div>
       <div class="grid2" style="align-items:start;gap:16px">
         <div class="card">
-          <div class="card-h"><h3>Matrice probabilità × impatto</h3><span class="muted" style="font-family:var(--mono);font-size:10px">clic = filtra</span></div>
+          <div class="card-h"><h3>Matrice probabilità × impatto</h3><span class="muted" style="font-size:11px">clic = filtra</span></div>
           <div class="card-b">
             <div class="matrixwrap"><table class="matrix" id="matrix"></table></div>
             <div class="legend">
@@ -507,12 +550,16 @@ tbody tr{cursor:pointer}
     <button class="btn sm" id="d-close">Chiudi</button>
   </header>
   <nav class="phases" id="d-phases"></nav>
+  <div class="d-outcome" id="d-outcome"></div>
   <div class="body" id="d-body"></div>
+  <div class="d-missing" id="d-missing"></div>
   <div class="foot">
-    <button class="btn primary" id="d-save">Salva</button>
-    <button class="btn" id="d-cancel">Annulla</button>
+    <button class="btn" id="d-back">← Indietro</button>
+    <button class="btn" id="d-next">Avanti →</button>
     <span class="spacer" style="flex:1"></span>
     <button class="btn sm" id="d-delete" style="color:var(--critical);border-color:var(--line)">Elimina</button>
+    <button class="btn" id="d-cancel">Annulla</button>
+    <button class="btn primary" id="d-save">Salva nel registro</button>
   </div>
 </aside>
 
@@ -581,7 +628,7 @@ const CURRENCIES = {EUR:"€", USD:"$", GBP:"£", TRY:"₺"};
 const project = {
   customer:"Sisecam", location:"Hungary", scope:"Glass factory filter and WHR",
   date:"2022-07-12", meeting:"Risk review #4", by:"CM",
-  value:7010000, currency:"EUR"
+  value:7010000, currency:"EUR", rbs:"epci-generale"
 };
 
 const RISKS = [
@@ -608,6 +655,7 @@ const OPPS = [
 ];
 
 const GUIDANCE = [{"category":"1. External","subcategory":"1.1 Client","title":"Market for project's product","description":"The risk is that the market will collapse or slow causing the client to no longer wish to adhere to the project schedule or to cancel."},{"category":"1. External","subcategory":"1.1 Client","title":"Capital availability","description":"The risk that client's capital availability will change or that their capital budget will no longer support the project. Result can be delays or cancellation."},{"category":"1. External","subcategory":"1.1 Client","title":"Financial viability","description":"The risk that changes in the design, the marketplace, or the client's business plan makes the project no longer feasible. Result can be delays or cancellation."},{"category":"1. External","subcategory":"1.1 Client","title":"Assignment of contract","description":"The risk that should the client assign the contract to a financial institution the institution may require significant additional reporting and management time thereby increasing costs."},{"category":"1. External","subcategory":"1.1 Client","title":"Multiple, joint ventures","description":"The risk that a multi-owner, joint venture client structure will lack coordination, increasing decision making time and approval cycle."},{"category":"1. External","subcategory":"1.1 Client","title":"Onsite permitting","description":"The risk that the client's internal work permitting system will impact schedule, productivity and costs."},{"category":"1. External","subcategory":"1.1 Client","title":"Adjacent operations","description":"The risks associated with other work in the area including competition for local resources and physical interference. Impacts schedule, productivity and costs."},{"category":"1. External","subcategory":"1.1 Client","title":"Competing client work","description":"As above with the additional risk of client interference or preoccupation with their competing work."},{"category":"1. External","subcategory":"1.1 Client","title":"Ability/willingness to meet obligations, including payment","description":"The risk that client will become unwilling or unable to meet contract obligations. Causes can be bankruptcy, takeover, political, etc."},{"category":"1. External","subcategory":"1.1 Client","title":"Consolidation of clients","description":"The risk of consolidation during project execution with resultant changes in client behavior. Results can be disruptions, reversals of previous decisions etc."},{"category":"1. External","subcategory":"1.1 Client","title":"Schedule expectations","description":"The risk that the client may have different schedule expectations from those stated in the contract. Often these expectations are associated with intermediate milestones which allow client activities such as pre-commissioning."},{"category":"1. External","subcategory":"1.1 Client","title":"Control/interference of project","description":"The risk that client personnel will interfere with B&W’s project execution plan or methods. Results can be scope creep and higher costs."},{"category":"1. External","subcategory":"1.1 Client","title":"Negotiating skills/style","description":"The risks that the client will be able during negotiation to modify or negate the proposal’s exceptions and exclusions, resulting in a contract which does not reflect the B&W proposal. Also, the risk that during project execution the client’s style will impact approval of Change."},{"category":"1. External","subcategory":"1.1 Client","title":"Customer Requirements","description":"The risk that client in will impose requirements on B&W’s project execution plan or methods. Results can be scope creep and higher costs."},{"category":"1. External","subcategory":"1.1 Client","title":"Customer Culture / Maturity of Organization","description":"The risk that the client may have different expectations based on differences in the maturity of our respective organizations.  Often these expectations are associated a difference between the client's and B&W's past project experiences."},{"category":"1. External","subcategory":"1.1 Client","title":"Changes within Customer Organization","description":"The risk that the Customer Organization may be changing, potentially impacting the project with changing expectations due to new leadership within the Customer's Organization. "},{"category":"1. External","subcategory":"1.1 Client","title":"Client imposed Subcontractors","description":"The risk that client imposed Subcontractors may be deemed less than desirable for the execution of a given project. The results of this may be associated higher costs or schedule impacts to the project."},{"category":"1. External","subcategory":"1.1 Client","title":"Interface between main stakeholders","description":"The risk that any interface between main stakeholders may represent a challenge to the project."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Political","description":"The risk that a competitor(s) has established a greater/better association with political institutions resulting in preferred treatment for governmental actions such as permits, clearances, etc. Alternate: Political institutions are unpredictable resulting in potential delays in governmental actions such as permits, clearances, etc."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Terrorism","description":"The risk of acts by non-governmental individuals or organizations designed to cause death, damage or interruption of services. The disruption can be direct or indirect, impacting either the project or suppliers of goods and services."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Cultural-available work days, work practices","description":"The risk of not recognizing certain social/religious mores of the geographical area and their impact on performance of the work."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Port facilities","description":"The risk associated with all of the facilities that form the interface between land based and marine operations, including draft depth, size and conditions, tug assistance availability, etc."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Road/transportation infrastructure","description":"The risk associated with inability to move people and goods ; common concerns are weight limitations, cube limitations, seasonal weight limitations, bridge strength, tunnel cross section, etc."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Import restrictions","description":"The risk of having goods which meet project requirements/specifications but are considered contraband by authorities."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Labor law, required onshore content","description":"The risk of a country having national staffing requirements relative to company's core supervision/craftsmen plan. Host country regulations may apply in work up to the international boundary."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Local labor","description":"The risk that the geographical area does not have sufficient numbers or skill sets to execute the work thereby increasing cost and schedule."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Utilities (power, water, sewer), housing/catering","description":"The risk of overestimating the availability of utilities and capacity or suitability of housing. The risk entails not being sensitive to the incompatibility of cultures when the workers of two or more nations, cultures, or religions must be housed. Catering must also be sensitive to culture."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Economic conditions","description":"The risk of improper assessment of local economic conditions during installation, hookup, startup etc."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Corruption","description":"The risk of improper analysis of existing corruption leading to inadequate bids, unsatisfactory contracts, and negative execution impacts."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Currency","description":"The risk of improper planning to manage currency fluctuations."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Local content requirements","description":"The risk that requirements for a geographical area content of project materials will negatively impact the cost, schedule, or quality of the work."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Potential control/ interference with project","description":"The risk that a geographical areas actions will negatively impact the work including nationalization, imposition of a partner, changes in labor law etc."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Favoritism toward client","description":"The risk that a geographical areas administrators or courts will interpret disputes in favor of the client."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Language and communications barriers","description":"The risk that what is said is not what is heard. If interpretation is required, the risk is in both accuracy and timeliness of translations."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Dispute resolution laws","description":"The risk that dispute resolution laws may be unfavorable to external corporations."},{"category":"1. External","subcategory":"1.2 Geographical Area/Country","title":"Social Risks","description":"The risk that Social aspects of a geographical area will negatively impact the cost, schedule, or quality of the work. An example of this might be scheduled vacation times that may impact schedule."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Financial","description":"The risk that the competitor’s superior financial condition will allow competitor an advantage in cost of funds, terms of payment, bonding, etc."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Technology advantage","description":"The risk that a competitor has commercial advantage through ownership of, licensing agreement, partner, usage or other source of technology"},{"category":"1. External","subcategory":"1.3 Competitors","title":"Area know-how","description":"The risk that a competitor has superior or more recent experience in the specific area or general geographic area."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Client preference","description":"The risk that a competitor or a key competitor employee has recent favorable experience with the client such that client is likely to prefer competitor, all other issues being approximately equal"},{"category":"1. External","subcategory":"1.3 Competitors","title":"Strategy impacts on specific projects","description":"The risk that a competitor may propose low or no profit in order to protect its position with client, market share or geographical dominance."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Facilities","description":"The risk that a competitor has facilities that are in a better geographical location, better equipped, available for the proposed time frame, or allow the competitor to modify the design to be more economical"},{"category":"1. External","subcategory":"1.3 Competitors","title":"Location advantage","description":"The risk that a competitor has an advantage due to superior office, facilities, equipment or project team location or country of origin."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Access to insurance","description":"The risk that a competitor has access to insurances that are denied to B&W or limited in coverage, higher premium, deductible etc."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Raw material cost advantage","description":"The risk that a competitor has advantage in buying ability due to ownership, country of origin, financial aid, or other buy-down capabilities."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Partnering/JVs","description":"The risk that a competitor has made or can make a JV lock up vendors, subcontractors or technology and thereby creating a more formidable combined competitor."},{"category":"1. External","subcategory":"1.3 Competitors","title":"Resource availability","description":"The risk that a competitor has advantage on depth of resources, money, facilities, craftsmen, etc."},{"category":"1. External","subcategory":"1.4 Industry","title":"Technology/innovation/change","description":"The risks associated with advances in technology and methods which may change the makeup or practices of the industry. Industry change may also come from financial or political change."},{"category":"1. External","subcategory":"1.4 Industry","title":"Consolidation of competitors","description":"The risks that competitive pressures may cause competitors to consolidate into a more efficient configuration or form joint ventures with the same effect."},{"category":"1. External","subcategory":"1.4 Industry","title":"Insurance availability","description":"The risks that actions of competitors may impact the insurance industry making necessary coverage’s less available to B&W or more expensive."},{"category":"1. External","subcategory":"1.4 Industry","title":"Studies Conceptual Designs","description":"The risk that a Studies and Conceptual designs for a particular Technology or operation will not contain adequate or appropriate estimating parameters and metrics thereby resulting in cost overruns and schedule slippage."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Weather","description":"The risk that the project will experience more weather delays than allowed in the execution plan and estimate, resulting in additional costs and time."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Hazardous materials at site","description":"The risk of undetected presence of hazardous materials being discovered in the bid stage and resulting in delays. Such discoveries after the contract is signed should be the basis for a Change Order."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Conflict with existing facilities","description":"The risk that existing facilities were not correctly identified during the bidding process and/or the new design does not consider the conflict impact."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Soils/subsurface conditions","description":"The risk that a significant or material difference between in-situ conditions and the Owner’s geophysical reports causes increase in costs or time of execution."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Congestion","description":"The risk that the work area envisioned in the estimate would not be present due to other activities occurring in the area, including those of Owner, third parties, or government."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Confined work space","description":"The risk that within a module, platform, vessel, etc. the work space is so constricted that estimated productivity is impacted or safety considerations may result in redefining work practices or schedule."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Environmental/ARCH Impact","description":"The risk that environmental, rare species or historical artifacts are encountered impacting cost and schedule."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Owner provided equipment","description":"The risk that owner provided site facilities such as elevators, lifting devices, air/gas systems and office space are inadequate."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Existing equipment condition","description":"The risk that customer’s existing equipment is not plumb and square or located in proper position per existing drawings."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Soils/subsurface conditions","description":"The risk that a significant or material difference between in-situ conditions and the Owner’s geophysical/existing underground utility reports/drawings causes increase in costs or time of execution."},{"category":"1. External","subcategory":"1.5 Site Conditions","title":"Interferences/improvements","description":"High voltage lines, conveyer interferences, communications capabilities, road and lay down area improvements, barge site improvements, craft parking, and utilities capacities."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Penalties","description":"The risk that penalty costs will be incurred or work will be delayed due to failure to meet regulations."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Permits","description":"The risk that the regulatory permitting process will increase costs, delay the work, or impact B&W designs or methods."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Environmental impact statement required","description":"The risk that the regulatory Environmental Impact Statement process may require different or additional work processes or will delay the work."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Hazardous materials","description":"The risk that hazardous materials will be present at the site and the required handling of them will impact cost or schedule."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Regulatory change potential, including personnel","description":"The risk that the rules or their interpretation will change or that the regulatory personnel will change during the project time line impacting B&W designs or methods."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Export/customs rules","description":"The risk that export/custom rules or their interpretation will change during the project affecting B&W ability to export surplus material or company equipment."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Import duties, customs","description":"As above except dealing with entry into a country."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Regulatory environment new to B&W","description":"The risk that the B&W estimate/budget may not reflect a new geographic area of work or a changing political environment."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Licensing requirements","description":"The risk that state/local licensing requirements have not been adequately addressed"},{"category":"1. External","subcategory":"1.6 Regulatory","title":"VAT, taxes","description":"The risk rests with assuming that B&W will enjoy the same tax relief as the client."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"US/EU other sanctions","description":"The risk of sanctions being applied or that B&W is not current with their imposition."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Bureaucratic delay","description":"The risk is in the allotment of time to accomplish bureaucratic action. Bureaucracies are not time sensitive."},{"category":"1. External","subcategory":"1.6 Regulatory","title":"Employment Laws","description":"The risk that any employment laws may result in an increased cost of labor or increased schedule timer regarding getting the correct individuals mobilized in a timely manner."},{"category":"1. External","subcategory":"1.7 Financial","title":"Cash flow requirements","description":"The risk that for projects with negative cash flow the working capital needs cannot be funded or must be funded at high costs. The negative cash flow may be for only a portion of the project execution cycle."},{"category":"1. External","subcategory":"1.7 Financial","title":"Exchange rates","description":"The risk that exchange rates will fluctuate from expected levels thereby exposing budget cost of local content, subcontractors and labor."},{"category":"1. External","subcategory":"1.7 Financial","title":"Bonding, bank guarantees, letters of credit","description":"The risk that necessary requirements will not be available because of the demand from other projects (future or present) or issues with internal or external financial sources. Also risk of expiration (and non-renewal under similar terms) of financial instruments during project execution."},{"category":"1. External","subcategory":"1.7 Financial","title":"Currency risk","description":"The risk associated with the acceptability of a particular currency. This is the risk that in an unstable country/ economy the currency in use may become un-exchangeable, unaccepted or restricted."},{"category":"1. External","subcategory":"1.7 Financial","title":"Taxes","description":"The risk that the project will have different tax treatment from initial expectations. The largest risk usually stems from the project being deemed to have a new or different jurisdiction. Examples: sales, use, local, school, etc. Check for applicability of tax exemptions"},{"category":"1. External","subcategory":"1.7 Financial","title":"Interest rates","description":"The risk that the cost of money will be different than planned. Differences may impact the cost of cash flows, bonds, and other instruments."},{"category":"1. External","subcategory":"1.7 Financial","title":"Inflation","description":"The risk that cost of goods and services needed to complete the project will increase more than expected. Unexpectedly high or low rates can cause distortions in contract pricing. A further risk is currency exchange rate impacts on inflation which can be extreme."},{"category":"1. External","subcategory":"1.7 Financial","title":"Working capital requirements","description":"The risk that working capital requirements will exceed plan; reasons may be accounts payable or receivable lags, timing of goods and materials, or acceleration or slowing of project time tables."},{"category":"1. External","subcategory":"1.7 Financial","title":"Repatriation of monies","description":"The risk that monies earned in a foreign jurisdiction cannot be moved because of local or foreign statutes, tax laws, or prohibitive tax rates."},{"category":"1. External","subcategory":"1.7 Financial","title":"Availability and cost of appropriate currency hedges","description":"Depending on market conditions, not all currencies can be effectively or economically hedged; causes may be political discord or lack of significant foreign trade. The risk may also be with limited size or available duration of the hedge."},{"category":"1. External","subcategory":"1.7 Financial","title":"Third party financial failure","description":"The risk that a party other than B&W will experience financial strain (up to and including bankruptcy) that will adversely affect their ability to perform their contractual obligations. Owners may withhold payment and suppliers in financial distress could demand upfront payment or refuse to perform work."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Productivity information","description":"The risk that productivity in the project area is misunderstood resulting in inaccurate labor estimates. Also, the tendency to see productivity as the cause of overruns which are actually attributable to scope creep."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Unclear basis of estimate","description":"The risk that the estimate does not reflect the actual scope of facility or services or project execution plan. Can result in estimates (bids) which are not competitive or not profitable."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"First-of-a-kind","description":"The risk that a first-of-a-kind technology or operation will not contain adequate or appropriate estimating parameters and project control metrics thereby resulting in cost overruns and schedule slippage."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Contingency","description":"The risk of inappropriate assignment of estimate contingency."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Vendor and subcontractor pricing","description":"The risk that the pricing used in the estimate does not reflect what actual costs will be. Can be caused by insufficient price development or changes in the marketplace."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Material quantity and quality definition","description":"The risk that the information used to price materials and labor is inaccurate because of incorrect takeoffs or material descriptions."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Change control","description":"The risk that changes in project scope of services or facilities or in the Project Execution Plan is not correctly communicated so that they are reflected in the estimate."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Labor pricing","description":"The risk of inaccurate pricing of labor rates, overtime rates, benefits, craft assignments, etc. Affects the estimate and also all-in rates proposed for future changes."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Escalation","description":"The risk of use of inappropriate escalation rates including all geographic areas which provide resources to the project."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Geographic cost impacts","description":"The risk that correct geographic cost impacts such as crew size, nationality requirement, working conditions, local material costs, etc. have not been utilized."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Applicability of cost data history","description":"The risk that inappropriate cost history has been used. The history may be incorrect because of change or data is mistakenly assumed to apply."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Comprehension of technical requirements","description":"Risk associated to a lack of review or lack of comprehension of the technical requirements of the client's specification or lack of time and resources."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Interpretation of requirements","description":"Risk of inadequate description or clarity of client's response when pursuing technical clarification."},{"category":"2. Internal","subcategory":"2.1 Project Controls/Estimating","title":"Basis of bid and interfaces","description":"Risk of inadequate bid template that does not have a comprehensive account of activities and cost of those activities at the interface of departments, divisions and areas."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Responsibility for existing facilities","description":"The risk that liability and indemnity terms of the contract leave B&W responsible for owner's existing facilities including work in progress of others."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Third party liabilities","description":"The risk that liability and indemnity terms of the contract make B&W responsible for damages to the property and injuries to personnel of third parties."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Bonding requirements","description":"The risk that the bonding requirements may negatively impact B&W financial resources."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Indemnification","description":"The risk associated with providing indemnifications that are unusual with respect to dollar amounts, patents, limitation of liabilities, or indemnifications which are not in accordance with corporate requirements."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Warranty","description":"The risks associated with overly strict warranty requirements causing B&W to re-perform work. Also, risks associated with performance of designs by others (vendors and subcontractors) but included within B&W overall warranties."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Pollutants","description":"The risks associated with assuming responsibility for discharges, spills etc. that are not in accordance with corporate standards."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Limitation of liability","description":"The risk associated with limits of liability in excess of corporate guidelines"},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Insurance","description":"The risks associated with not complying with corporate guidelines regarding coverage and exposure."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Suspension/termination","description":"The risk that suspension/termination clauses of the contract may cause financial harm to B&W if exercised."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Consequential damages","description":"Consult with B&W Legal Department if there is any question on this issue."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Scope definition","description":"The risk that the definition of scope of facilities or scope of services may be inadequate resulting in additional work and/or costs for B&W."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Liquidated Damages","description":"The risk associated with LD clauses in contracts, for example:"},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Force majeure","description":"The risk of an event which cannot be definitely foreseen or controlled which is not covered in the contract language; examples: strikes, labor availability, sabotage, war, terrorist acts, nationalization, natural or physical disasters, etc. (Consult the Legal department for specific language to be included in a proposal or contract.)"},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Change in contract type","description":"Risk that during execution of the work the contract allows the format of the agreement to be changed by the owner. Typically, the contract change shifts cost and or schedule risks to B&W."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Responsibility for third- party design","description":"Risk of being responsible for faulty or defective performance of design work performed by others."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Payment terms/milestones/ procedures","description":"The risk that payment of invoices will not be received on a timely basis or that payment terms would result in an unacceptable negative cash flow."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Fit for purpose requirements","description":"The risk associated with assuming the responsibility for requirements or acceptance criteria that are ill defined or that could be in excess of that required by drawings and specifications."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Supplier requirements","description":"The risk that the agreement specifies the utilization of specific vendors or subcontractors while leaving B&W responsible for the performance of the overall facility."},{"category":"2. Internal","subcategory":"2.2 Contract","title":"Intellectual Property","description":"The risk associated with Intellectual Property"},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Resources-personnel shortage","description":"The risk associated with the project not being adequately staffed or the project organization not being reflective of the complexity or size of the job. The requirements include both technical capability and business focus."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Resources-personnel turnover","description":"The risk associated with the turnover of project staff, and the costs and schedule impacts incurred with having get trained, and up to date with the learning curve achieved by old resources."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Joint ventures/partners","description":"The risk associated with management of a project executed as a joint venture. Includes poor communications, failure to agree on work split, unclear definition of roles and responsibilities, and differences in objectives or cultures."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"PEP subject to change","description":"The risk that key elements of the project execution plan are subject to change. Examples might be availability of equipment, facilities, materials, or key subcontractors."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Award date slippage","description":"The risk that the project execution plan may be made invalid by a slip in the start date. Planned resources may no longer be available or may not be available at the planned costs. Windows of opportunity, for example weather, may be lost."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Team communications","description":"The risk that the project execution team, including venture partners and major subcontractors, does not communicate project requirements and status causing rework or missed or duplicated work."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Scope definition B&W","description":"The risk that B&W scope of services and facilities are poorly defined or are misunderstood by project participants."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Scope definition, third parties","description":"The risk that third party scope of services and facilities are misunderstood or do not conform to the B&W Project Execution Plan."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Functional unit interfaces","description":"The risk that interfaces among B&W functional units has not been correctly defined so that gaps in project performance exist."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Job complexity impacts","description":"The risk that the project execution plan including planned resources and methods does not adequately manage the complexities of the project."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Project finance impacts","description":"The risk that project finance requirements, in terms of funds availability, required source of supply, certification, lending restrictions, etc. will negatively impact execution of the work."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Cost and schedule reality","description":"The risk associated with project costs and schedules which are not reflective of actual requirements and durations causing unrealistic expectations and differing perceptions."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Schedule integration within B&W","description":"The risk that the project schedule does not cater to the sequential needs and requirements of engineering, fabrication and construction. Vendor and subcontractor needs and requirements must also be integrated."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Scope change potential (price and execution)","description":"The risk that project scope although currently defined will be changed so that B&W must change price and execution plan and obtain owner agreement to the change."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Knowledge of client requirements","description":"The risk that B&W has insufficient knowledge of client requirements as included in the contract, specifications, procedures, etc."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Health and safety","description":"The risk that HSE issues are not adequately addressed in the project execution plan and corresponding cost and schedule."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Potential interruption","description":"The risk that interruptions caused by the owner or third parties may invalidate the execution plan."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Client approvals","description":"The risk that client approvals will not be timely or will be used by the client to attempt to increase B&W's scope."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Multiple owner approval system","description":"The risk that requirements for approvals by multiple joint venture partners or multiple departments within the owner may generate delays or conflicting instructions. Multiple approvals may also be used by the client to attempt to increase B&W's scope."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Project quality","description":"Risk of inadequate prevention measures to avoid and mitigate non-quality performance in meeting requirements."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Quality and inspection","description":"Insufficient awareness of quality plan and Inspection Test Plan (ITP) that would result in ineffective inspection and non-conformity of product."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Change in project leadership","description":"The risk that lessons learned, client, labor and contract knowledge requires a new learning curve."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Product quality and liability","description":"Insufficient commitment to quality that is transposed throughout the organization that risks product quality and leads to product liability."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Additional Training Needs","description":"The risk to the project that technical expertise may not exist and there may be a need provide or obtain training. Potentially impacts both cost and schedule."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"Experience Level","description":"The risk that experience level of the project team may impact it's ability to execute."},{"category":"2. Internal","subcategory":"2.3 Project Management/Execution","title":"B&W Participation in the Proposal Phase","description":"The risk that insufficient participation during the proposal phase of a job may impact the identification of scope, and risk included in the proposal presented to the client."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"First-of-a-kind technology","description":"The risk associated with use of first-of-a-kind technology, in the industry, to B&W, the B&W functional unit, etc. As the risk is in the “unknown-unknown” category, negative impacts may occur throughout project execution."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"New technology for company","description":"The risk is that critical execution issues will be overlooked or incorrectly planned due to lack of experience."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"client specification interpretation and completeness","description":"The risk rests with biased interpretation by the client, or misinterpretation by B&W, or failure by B&W to assure that specifications are complete."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Design review process defined","description":"The risk to cost and schedule if the total design review process is not defined and shown on the contract schedule. The design review process includes timely permits, acceptance of facilities, return of information due from client, and change order decisions."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Design responsibility/ fitness for purpose","description":"The risk that the total design review process does not include a delineation of responsibility among client, B&W and possibly third parties as to the fitness of purpose of the facility. Client expectations may not be clearly articulated in the RFP or contract."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Unfamiliar design standards","description":"The risk of misinterpretation of unfamiliar design standards resulting in an incorrect design. The result may be a more robust than required facility at B&W's expense or a final facility not in compliance with the specifications."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Outside agency review","description":"The risk that the execution plan does not take into consideration the requirements of outside review agencies, generally the timeliness of the agency's actions or their interpretation of the standard/code. This may include need for PE review and stamp."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Client furnished information","description":"The risk that client furnished information will not be timely, accurate or complete."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Complexity","description":"The risk that the execution plan does not recognize the complexity of the design and the resulting impacts on design, fabrication, and installation."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Constructability review shortfall","description":"The risk that inadequate reviews during proposals or project execution will prevent B&W from using optimum fabrication practices, resulting in engineering rework, greater fabrication expense and higher installation cost."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Missing data","description":"The risk that missing data will cause inappropriate planning resulting in rework, additional costs and schedule delays."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Construction sequence knowledge","description":"The risk that inadequate knowledge of construction sequence, or insufficient coordination between engineering and fabrication, will result in rework. Generally, the risk is associated with constructability review shortfall."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Engineering resources","description":"The risk that required engineering resources cannot be made available to the project because of shortages or conflicting requirements for their use. Results may be reduced engineering progress and schedule delays."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Engineering plan status","description":"The risk that engineering plans, specifications, etc. may not be prepared in time to support the project schedule thereby delaying procurement/fabrication and increasing costs."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Engineering schedule alignment with fabrication schedule","description":"The risk of misalignment of the engineering schedule with fabrication plans may result in compounding issuance of \"holds\" on drawings and late ordering of materials with corresponding delays and cost overruns."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Adequacy of technical specifications","description":"Insufficient specifications accompany the RFQ to all vendors possibly jeopardizing the conformance of the vendor product (product liability)."},{"category":"2. Internal","subcategory":"2.4 Engineering","title":"Adequacy of technical evaluations","description":"Insufficient evaluation conducted upon vendor data causing non-conformity or malfunction within vendor product."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Accurate pricing","description":"The risk of having a major difference in the estimate pricing and the market value; results could be either a short fall in project budget or a bid price too high to be successful."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Material availability","description":"The risk that anticipated deliveries of material will not meet plans thereby impacting cost and schedule. Also the risk that specified materials may be totally unavailable creating the requirement for approval to substitute with similar impacts."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Exotic material requirements","description":"The risks that the extra costs of material and installation as well as delivery lead times have not been recognized resulting in cost or schedule impacts."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Vendor/subcontractor performance","description":"The risk that vendors or subcontractors may not be able to achieve their promised performance. For key vendors/subcontractors PROM analysis may be required to understand the cause of their potential inability to perform."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Procurement plan and schedule alignment","description":"The risk that the procurement plan may not result in having the materials at the time and location required by the project schedule thereby impacting ability to follow the schedule."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Unfamiliar vendors required","description":"The risk of having to commit additional resources to monitor the unknown performance of unfamiliar vendors/subcontractors; this risk can be compounded if competition has full confidence in the vendor/subcontractor and will not incur these costs."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Bidders list agreement","description":"The risk that client may not agree with B&W selection of a qualified, known vendor/subcontractor that is not on the client's bidders list thereby causing rework, delay or additional costs."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Client supplies material","description":"The risk to schedule that client or his supplier may not be timely in their deliveries. Also the risk that the supplied materials may not meet the client's own specifications."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"First-of-a-kind for vendor","description":"The risk that the new product will not meet quality, performance or schedule requirements."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Gaps in scope of supply","description":"The risk that the procurement plan is deficient, inconsistent or incompatible with the scope of work."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Symmetry of contract terms: warranty, cash flow, schedule, LD's","description":"The risk of not including all necessary flow down clauses such that B&W guarantees any gaps between the client contract and the terms of our purchase orders and subcontracts. Results in renegotiations or potentially higher B&W costs."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Vendor/subcontractor financial stability","description":"The risk that the vendor/subcontractor will fail or become so financially impaired that they will be unable to meet the terms of B&W purchases/subcontracts. PROM risk review, before placement of the order, may be required for critical vendors/subcontractors."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Vendor data timeliness/accuracy","description":"The risk of deficiency in either delivery date or quality of vendor information causing delay or cost overrun."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Sole source vendors","description":"The risk that sole source vendors or subcontractors will under perform knowing that B&W has no alternative source. Quality, schedule and cost all can be impacted."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Supplier's suborders/subcontracts","description":"The risk that suppliers may not manage the performance of second or third tier suppliers resulting in inadequate primary supplier performance and impacting delivery schedule."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Material conformity","description":"Insufficient specifications accompany RFQ or risk of supplier's competency in offering a compliant product."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Material/equipment inspection","description":"Ineffective verification inspection of supplier, vendor or subcontractor's product. (Non-conformance to specification.)"},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Demurrage cost","description":"The risk that delays in unloading of materials will cause excessive demurrage costs for transportation equipment such as barges, rail cars and trailers."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Transportation","description":"Cost and schedule risks associated with timely identification and the availability of required ships, ground transportation and equipment to perform the project scope within budget and schedule requirements."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Vendor/subcontractor approval","description":"Use of vendors specified on client supplied approved vendor lists without assessing the potential for added cost of inspection and poor performance resulting in re-work when equipment/materials are received."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Vendor/subcontract control","description":"The risk that the vendor/subcontractor capability/competency is inadequate of delivering the product conforming to the order specifications. Low bidder, incapable performer, manufactures product with liability risk. Inadequate or ineffective inspection to detect deficiencies at site prior to shipment."},{"category":"2. Internal","subcategory":"2.5 Procurement/Subcontracts","title":"Late Engineering","description":"The risk that late engineering will require expediting of procurements."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Manufacturing productivity","description":"The risk that the plant productivity will not match that which was estimated resulting in man-hour and cost overruns. Conversely, can be an opportunity if estimated productivity can be exceeded."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Manufacturing capacity, condition","description":"The risk that plant capabilities will not match the estimate resulting in labor overruns, missed schedule milestones, and possible cost and schedule impacts of yard repairs while the work is in progress."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Manufacturing infrastructure","description":"The risk that the plant infrastructure may not support optimum work processes resulting in cost and schedule overruns."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Fabrication plan status","description":"The risk that fabrication plans, specifications, etc. may not be prepared in time to support the fabrication schedule thereby delaying completion and increasing costs."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"First of a kind in a plant","description":"The risk that fabrication plans, methods, and resources may, because the work is first-of-a-kind, be inadequate. The result may be higher costs, delays, and the requirement for more management attention."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Engineering schedule alignment with fabrication schedule","description":"The risk of misalignment of the engineering schedule with fabrication plans may result in compounding issuance of \"holds\" on drawings and late ordering of materials with corresponding delays and cost overruns."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Fabrication resources","description":"The risk that required fabrication resources cannot be made available to the project because of shortages or conflicting requirements for their use. Results may be reduced fabrication productivity and schedule delays."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Interference from other projects","description":"The interference may impact available manpower, equipment or space resulting in schedule delay."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Material schedule alignment with fabrication schedule","description":"The risk of misalignment of the procurement schedule with fabrication plans may result in fabrication \"workarounds\" pending arrival of late materials and reduced productivity resulting from a reduced available workface. Cost and schedule both can be impacted."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Shipping Logistics","description":"The risk that availability of lift equipment, previous project modules in the way, etc. may complicate the shipping procedure thereby causing delays and additional costs."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Special fabrication equipment","description":"The risk that special fabrication equipment required for the project may not be acquired in a timely manner or that the cost is not as planned resulting in schedule delays of misapplication of B&W capital budget."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Quality control including client","description":"The risk that client may use the quality control process (or safety) as a pretext to circumvent existing specifications resulting in disagreements and potential rework with cost and schedule impacts."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Plant facility improvements","description":"The risk that plant facility improvements required to execute the work in accordance with the manufacturing plan may fall behind schedule and impact the project schedule."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Duration of labor agreement","description":"The risk that negotiations associated with an expiring facility labor agreement may result in wage increases outside of the project budget or delays to the schedule."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Preferential requirements","description":"Insufficient awareness of customer requirements to prevent / avoid manipulation by client and reps, to seek more than that which is required."},{"category":"2. Internal","subcategory":"2.6 Manufacturing","title":"Knowledge of requirements","description":"Insufficient communication of criteria and extent of inspection."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Labor productivity","description":"The risk that productivity will not match that which was estimated resulting in man-hour and cost overruns. Conversely, can be an opportunity if estimated productivity can be exceeded."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Risk work stoppage","description":"The risk that a work stoppage impacts cost and schedule."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Jurisdictional disputes","description":"Craft jurisdictional assignments have not been addressed or resolved in the pre-job conference."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Labor grievances","description":"The risk that site work rules, drug testing policy, discrimination and harassment policy and security requirements were not adequately clarified at the pre-job conference."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"UA label","description":"The risk that craft labor may cause a labor action if supply of fabricated components or pipe spools are not provided by union shops"},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Injury management","description":"The risk of not incorporating the use of on-site nurses may increase cost for off-site treatment of injuries."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Safety oversight","description":"The risk of not recruiting and maintaining adequate staffing of safety professionals"},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Subcontractor safety performance","description":"The risk of inadequate review and oversight of Subcontractor safety performance and imposition of BWCC and customer safety requirements"},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Job safety planning","description":"The risk of not adequately planning safety consideration such as access to work, fall protection, housekeeping etc into the daily work plan"},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Security requirements","description":"The risk of not adequately costing and planning for potential mandated employee background checks, fingerprinting, photo key card entry, etc."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Duration of labor agreement","description":"The risk that negotiations associated with an expiring craft labor agreement may result in wage increases outside of the project budget or delays to the construction schedule."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Quality of craftsman","description":"Inadequate recruitment and hiring process of craftsman with sufficient skills and training to deliver the required workmanship."},{"category":"2. Internal","subcategory":"2.7 Labor Relations and Safety","title":"Welder qualification","description":"The risk that customer will not accept industry (MOST) welder qualification certification papers causing additional testing cost and schedule delays."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Scheduling third-party equipment","description":"The risk associated with the timely availability of subcontractor or rental equipment, particularly when the equipment is proprietary and only available from a single source."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Sole-source equipment alternatives","description":"The risk associated with having to execute the work with a subcontractor, or vendor piece of equipment which cannot be provided by others."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Equipment defined","description":"The risk associated with timely selection of the appropriate equipment to execute the work and the impact on availability, schedule and cost of the equipment as well as on project cost and schedule."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Equipment availability","description":"The risk associated with timely availability of equipment and the impact on project cost and schedule."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Special equipment defined and available","description":"The risk associated with timely identification and availability of special equipment required to execute the work meeting planned schedule and budget."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"First-of-a-kind","description":"The risks associated with use of new technology and methods and the inherent learning curve and shake out period. Potentially impacts cost and schedule. This could relate to the use of new concepts, equipment and processes to accomplish \"old\" tasks."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Installation method defined","description":"The risk associated with timely determination of the appropriate method to execute the work with potential impacts on cost or availability of the resources required."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Lift capacity in excess of guidelines","description":"The risks associated with the lift weight exceeding company capacity guidelines for cranes. Impacts can be on both cost and schedule due to dual lifts, weight shedding, or inability to make the lift at all."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Load/unload","description":"The risk associated with failure to account for load-out of all job materials and the consequent cost and schedule impacts."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Soil bearing pressure","description":"The risks associated with accuracy of the soil bearing information available (including assumptions if none is available) and the resultant impact on safety, cost and schedule."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Wind delays","description":"The risk that wind may affect the setting of certain equipment and the resultant impact on safety, cost and schedule. "},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Mechanical downtime","description":"The risk associated with mechanical performance of subcontractor personnel, tools and equipment and its impact on cost and schedule."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Fuel costs","description":"The risk of actual fuel costs exceeding the projected fuel costs at the time of bid submission/contract award."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Subcontractor performance","description":"The risks associated with the availability, capability and performance of subcontractors."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Customer subcontractor interference","description":"Risks associated with interference to our work caused by our client's personnel or subcontractor working in or around the work site and delaying our schedule and increasing cost."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Fabricator/supplier delivery schedule delays","description":"The risk associated with delays by parties on or off the project critical path which could impact cost and schedule. Impact could force project into greater weather or escalation risks or force the use of substitute equipment impacting all aspects of project execution."},{"category":"2. Internal","subcategory":"2.8 Construction Equipment","title":"Schedule delays by prior project activities","description":"The risk that the delay is caused by prior project activity slippage other than fabricator/supplier schedule delays."},{"category":"2. Internal","subcategory":"2.9 Commissioning/Startup","title":"Execution resources","description":"The risk associated with timely identification and the availability of the required resources to perform the project scope within budget and scope requirements, including sufficient approved accommodations."},{"category":"2. Internal","subcategory":"2.9 Commissioning/Startup","title":"Indefinite scope","description":"The risks involved with late and/or incomplete determination of the appropriate procedures, sequence, personnel, equipment, and support to execute the work. Also, scope of services conflicts with owner, other contractors, and suppliers."},{"category":"2. Internal","subcategory":"2.9 Commissioning/Startup","title":"Performance guarantees","description":"The risk that resources/time/customer access will not be adequate to perform final testing to allow contract closure and payment to be received."},{"category":"2. Internal","subcategory":"2.9 Commissioning/Startup","title":"Vendor representative availability","description":"The risks associated with vendor support for hookup, commissioning and startup of B&W or customer supplied equipment. Potentially impacts both cost and schedule."},{"category":"2. Internal","subcategory":"2.9 Commissioning/Startup","title":"Customer subcontractor interference","description":"The risk associated with customer or third parties interfering with B&W work in the execution of their work."},{"category":"2. Internal","subcategory":"2.9 Commissioning/Startup","title":"Client Acceptance of Work","description":"The risks associated with client support for acceptance, commissioning and startup of B&W .Potentially impacts both cost and schedule."},{"category":"2. Internal","subcategory":"2.9 Commissioning/Startup","title":"Acceptance of Work","description":"The risks associated with failure of acceptance testing, impacts both cost and schedule."},{"category":"2. Internal","subcategory":"3.0 Consortium Risks","title":"Competency / Reliability","description":"The risks associated with consortium partners, and any weakness that may be present in their competency or concern for their reliability."},{"category":"2. Internal","subcategory":"3.0 Consortium Risks","title":"Scope of work and Limits of Responsibilities","description":"The risks associated with consortium partners, and any concern that the division of responsibilities may not be fully defined the same way by both partners."},{"category":"2. Internal","subcategory":"3.0 Consortium Risks","title":"Risk Sharing Agreement","description":"The risks associated the contract structure and how we share risks with any consortium partners, in particular any terms that may include the passing down of any risks from our consortium partners."},{"category":"2. Internal","subcategory":"3.1 Other","title":"Site communications","description":"The risk to the project if inadequate communications systems such as T1 lines, satellite systems are not available or installation is delayed."},{"category":"2. Internal","subcategory":"3.1 Other","title":"Incompatibility of software systems","description":"The risk to technical results and project communications due to software incompatibility among B&W, owner, and other project participants such as vendors, subcontractors or JV partners."}];
+const RBS_PROFILES = {"epci-generale":{"nome":"EPCI generale","sottotitolo":"Le 242 voci del template B&W, senza aggiunte","extra":[]},"wte-fgt":{"nome":"Termovalorizzazione e trattamento fumi","sottotitolo":"WtE, linea fumi, caldaia a recupero, garanzie emissive","extra":[{"gruppo":"P.1 Emissioni e autorizzazioni","title":"Superamento dei limiti emissivi in continuo","description":"Il rischio che i valori misurati dallo SME superino i limiti dell'AIA ai sensi del D.Lgs. 152/06, con fermata della linea, penali o prescrizioni dell'autorità."},{"gruppo":"P.1 Emissioni e autorizzazioni","title":"Scostamento dalle BAT conclusions applicabili","description":"Il rischio che il progetto non rispetti le migliori tecniche disponibili del BREF di settore, obbligando a modifiche impiantistiche dopo l'aggiudicazione."},{"gruppo":"P.1 Emissioni e autorizzazioni","title":"Taratura QAL2 / verifica QAL3 non conclusa al RFSU","description":"Il rischio che la qualificazione del sistema di monitoraggio emissioni non sia completata nei tempi, bloccando l'avvio commerciale anche a impianto meccanicamente pronto."},{"gruppo":"P.1 Emissioni e autorizzazioni","title":"Stoccaggio reagenti ammoniacali e soglie Seveso","description":"Il rischio che le quantità di ammoniaca o urea stoccate facciano scattare obblighi Seveso o classificazioni ATEX non previsti in offerta."},{"gruppo":"P.2 Processo e garanzie","title":"Efficienza di abbattimento NOx sotto garanzia","description":"Il rischio che il sistema SNCR o SCR non raggiunga la resa garantita, con consumo di reagente superiore o necessità di integrare stadi aggiuntivi."},{"gruppo":"P.2 Processo e garanzie","title":"Consumo reagenti oltre il garantito","description":"Il rischio che calce, bicarbonato, carboni attivi o urea siano consumati in quantità superiore al dato garantito, generando penali sui costi operativi."},{"gruppo":"P.2 Processo e garanzie","title":"Variabilità del PCI del rifiuto","description":"Il rischio che il potere calorifico reale si collochi fuori dal diagramma di combustione contrattuale, rendendo non dimostrabili le prestazioni garantite."},{"gruppo":"P.2 Processo e garanzie","title":"Disponibilità annua inferiore al garantito","description":"Il rischio che le ore di marcia equivalenti restino sotto il valore contrattuale per fermate non programmate, con penali di disponibilità."},{"gruppo":"P.2 Processo e garanzie","title":"Prove prestazionali condizionate dal rifiuto disponibile","description":"Il rischio che il performance test slitti perché il rifiuto conferito non rientra nelle specifiche di prova, prolungando il periodo di responsabilità del fornitore."},{"gruppo":"P.3 Materiali e durata","title":"Corrosione da cloro sui banchi di scambio","description":"Il rischio che la corrosione ad alta temperatura su evaporatore e surriscaldatore ecceda le ipotesi di progetto, anticipando sostituzioni e fermate."},{"gruppo":"P.3 Materiali e durata","title":"Fouling delle superfici di scambio oltre le ipotesi","description":"Il rischio che lo sporcamento riduca il recupero termico sotto il garantito e imponga pulizie più frequenti del previsto."},{"gruppo":"P.3 Materiali e durata","title":"Vita utile e perdita di carico delle maniche filtranti","description":"Il rischio che le maniche si intasino o si degradino prima del termine garantito, con incremento del consumo elettrico del ventilatore e costi di sostituzione."},{"gruppo":"P.3 Materiali e durata","title":"Caratterizzazione e destino dei residui solidi","description":"Il rischio che ceneri pesanti e prodotti sodici di reazione risultino classificati diversamente dal previsto, cambiando i costi di smaltimento a carico del progetto."},{"gruppo":"P.3 Materiali e durata","title":"Interfaccia con fossa e linea di ricezione rifiuti","description":"Il rischio che il confine di fornitura verso l'area di conferimento non sia definito, generando varianti su carriponte, portoni e sistemi antincendio."}]},"caldaie-whr":{"nome":"Caldaie a vapore e recupero termico","sottotitolo":"HRSG, WHR, insiemi a pressione, qualifiche di saldatura","extra":[{"gruppo":"P.1 Conformità PED","title":"Classificazione dell'insieme a pressione","description":"Il rischio che la categoria PED 2014/68/UE risultante dall'analisi sia superiore a quella ipotizzata in offerta, con moduli di valutazione più onerosi."},{"gruppo":"P.1 Conformità PED","title":"Tempi di intervento dell'organismo notificato","description":"Il rischio che la disponibilità dell'ON per ispezioni e rilascio della dichiarazione di conformità non si allinei al programma di officina."},{"gruppo":"P.1 Conformità PED","title":"Denuncia di messa in servizio e verifiche di legge","description":"Il rischio che la pratica presso l'ente competente non sia conclusa alla data di avviamento, impedendo l'esercizio dell'attrezzatura."},{"gruppo":"P.2 Fabbricazione e controlli","title":"Qualifiche di saldatura non disponibili alla data di officina","description":"Il rischio che WPS, WPQR o qualifiche dei saldatori manchino all'avvio della fabbricazione, fermando la produzione o imponendo qualifiche in emergenza."},{"gruppo":"P.2 Fabbricazione e controlli","title":"Estensione dei controlli non distruttivi oltre l'ITP","description":"Il rischio che l'esito dei CND imponga ripetizioni e riparazioni oltre la percentuale prevista nell'Inspection and Test Plan."},{"gruppo":"P.2 Fabbricazione e controlli","title":"Trattamento termico post-saldatura","description":"Il rischio che i tempi di forno per il PWHT, o la mancanza di forni di dimensione adeguata, condizionino la sequenza di fabbricazione."},{"gruppo":"P.2 Fabbricazione e controlli","title":"Prova idraulica: luogo, logistica e acqua","description":"Il rischio che la prova in officina o in sito richieda volumi d'acqua, scarichi o sollevamenti non previsti, con impatto su tempi e costi."},{"gruppo":"P.3 Esercizio e interfacce","title":"Dilatazioni termiche e sistema di supporti","description":"Il rischio che la verifica di flessibilità evidenzi carichi non compatibili con le strutture, imponendo molle, guide o rinforzi aggiuntivi."},{"gruppo":"P.3 Esercizio e interfacce","title":"Chimica dell'acqua alimento fuori specifica","description":"Il rischio che il condizionamento non rispetti i valori di progetto, con depositi, corrosione e contestazioni sulla garanzia dei fasci tubieri."},{"gruppo":"P.3 Esercizio e interfacce","title":"Efficacia dei soffiatori di fuliggine","description":"Il rischio che la pulizia in marcia non sia sufficiente o consumi più vapore del previsto, riducendo il recupero netto."},{"gruppo":"P.3 Esercizio e interfacce","title":"Interfaccia vapore con l'utenza esistente","description":"Il rischio che pressione, portata o qualità del vapore richiesti dall'utenza differiscano dai dati di gara, imponendo riduzione o condizionamento."}]},"oil-gas":{"nome":"Oil & Gas e petrolchimico","sottotitolo":"ATEX, HAZOP, SIL, turnaround, materiali speciali","extra":[{"gruppo":"P.1 Sicurezza di processo","title":"Classificazione delle aree ATEX","description":"Il rischio che la classificazione ai sensi della 2014/34/UE estenda le zone pericolose oltre l'ipotesi di offerta, cambiando la selezione di apparecchi elettrici e strumenti."},{"gruppo":"P.1 Sicurezza di processo","title":"Modifiche generate dall'HAZOP","description":"Il rischio che le azioni emerse dall'HAZOP arrivino dopo il congelamento del progetto, con rilavorazioni su P&ID, layout e ordini già emessi."},{"gruppo":"P.1 Sicurezza di processo","title":"Verifica SIL delle funzioni strumentate","description":"Il rischio che il livello di integrità richiesto secondo IEC 61511 imponga ridondanze, logiche o prove periodiche non quotate."},{"gruppo":"P.1 Sicurezza di processo","title":"Interfaccia con blowdown e torcia esistenti","description":"Il rischio che la capacità residua del sistema di scarico di emergenza esistente non sia sufficiente per la nuova unità."},{"gruppo":"P.2 Finestre operative","title":"Finestra di turnaround non spostabile","description":"Il rischio che le attività che richiedono impianto fermo non entrino nella fermata programmata, con rinvio di un intero ciclo produttivo."},{"gruppo":"P.2 Finestre operative","title":"Permit to work e gas test sulla produttività","description":"Il rischio che i tempi di emissione dei permessi e le misure di gas riducano le ore utili di lavoro rispetto alla produttività stimata."},{"gruppo":"P.2 Finestre operative","title":"Assistenza specialistica dei vendor in sito","description":"Il rischio che la disponibilità dei tecnici del costruttore per avviamento e messa a punto non coincida con la finestra operativa, con costi di attesa."},{"gruppo":"P.3 Materiali","title":"Lead time dei materiali in lega e cladding","description":"Il rischio che acciai legati, leghe di nichel o rivestimenti abbiano tempi di approvvigionamento incompatibili con il programma."},{"gruppo":"P.3 Materiali","title":"Positive Material Identification in ricevimento","description":"Il rischio che i controlli PMI rilevino materiali difformi, con sostituzioni, contenziosi col fornitore e ritardi di montaggio."},{"gruppo":"P.3 Materiali","title":"Preservazione dei materiali in sito","description":"Il rischio che lunghi periodi di stoccaggio senza preservazione adeguata degradino apparecchiature e strumenti prima dell'installazione."},{"gruppo":"P.3 Materiali","title":"Flange management e prove di tenuta","description":"Il rischio che serraggi controllati e test di tenuta su un numero elevato di giunzioni richiedano risorse e tempi non previsti prima del RFSU."}]},"revamping":{"nome":"Revamping su impianto in esercizio","sottotitolo":"Tie-in, interferenze con la produzione, fermate, bonifiche","extra":[{"gruppo":"P.1 Stato di fatto","title":"As-built non affidabili","description":"Il rischio che la documentazione esistente non corrisponda allo stato reale, con riprogettazione in corso d'opera e varianti di montaggio."},{"gruppo":"P.1 Stato di fatto","title":"Rilievi dimensionali tardivi o incompleti","description":"Il rischio che il laser scanning o i rilievi manuali arrivino dopo l'emissione dei costruttivi, generando interferenze scoperte in sito."},{"gruppo":"P.1 Stato di fatto","title":"Capacità portante di strutture e fondazioni esistenti","description":"Il rischio che le verifiche sulle strutture esistenti impongano rinforzi non previsti per accogliere i nuovi carichi."},{"gruppo":"P.1 Stato di fatto","title":"Stato reale delle apparecchiature da riutilizzare","description":"Il rischio che componenti destinati al riutilizzo risultino non idonei all'ispezione, trasformando un recupero in una fornitura nuova."},{"gruppo":"P.2 Convivenza con l'esercizio","title":"Individuazione, isolamento e bonifica dei tie-in","description":"Il rischio che i punti di collegamento su linee esistenti richiedano isolamenti, lavaggi e certificazioni più onerosi del previsto."},{"gruppo":"P.2 Convivenza con l'esercizio","title":"Interferenze con l'attività produttiva del committente","description":"Il rischio che il coordinamento richiesto dal D.Lgs. 81/08, con DUVRI e presenza del CSE, riduca le finestre e la produttività di montaggio."},{"gruppo":"P.2 Convivenza con l'esercizio","title":"Fermata più corta del necessario","description":"Il rischio che la durata di fermata concessa dall'esercizio non copra le attività in percorso critico, imponendo turni aggiuntivi o rinvii."},{"gruppo":"P.2 Convivenza con l'esercizio","title":"Spazi di manovra e accessi per il sollevamento","description":"Il rischio che gli ingombri dell'impianto in marcia impediscano il posizionamento dei mezzi previsto nel piano di montaggio."},{"gruppo":"P.3 Rimozioni e autorizzazioni","title":"Presenza di amianto o materiali da bonificare","description":"Il rischio che la rimozione di coibentazioni o strutture esistenti richieda piani di bonifica, ditte specializzate e tempi non quotati."},{"gruppo":"P.3 Rimozioni e autorizzazioni","title":"Smontaggi e smaltimento delle parti rimosse","description":"Il rischio che oneri di demolizione, trasporto e smaltimento del rimosso restino a carico del fornitore senza essere stati valorizzati."},{"gruppo":"P.3 Rimozioni e autorizzazioni","title":"Autorizzazioni di modifica dell'impianto esistente","description":"Il rischio che la modifica attivi un aggiornamento dell'AIA o nuove verifiche di legge sull'esistente, con tempi fuori dal controllo del progetto."}]},"sito-estero":{"nome":"Montaggio in sito estero","sottotitolo":"Local content, certificazioni locali, dogane, trasporti","extra":[{"gruppo":"P.1 Conformità locale","title":"Certificazione locale delle opere e del personale","description":"Il rischio che la normativa del paese imponga la certificazione di opere e saldatori da parte di enti locali, come la FMV ungherese, con costi e presenze non previsti in offerta."},{"gruppo":"P.1 Conformità locale","title":"Quota di local content imposta","description":"Il rischio che contratto o normativa impongano una quota minima di fornitura o manodopera locale, limitando la catena di fornitura ottimale."},{"gruppo":"P.1 Conformità locale","title":"Lingua della documentazione e delle procedure HSE","description":"Il rischio che documenti, cartellonistica e procedure di sicurezza debbano essere tradotti e approvati localmente prima dell'inizio dei lavori."},{"gruppo":"P.1 Conformità locale","title":"Assicurazioni e fideiussioni locali","description":"Il rischio che le garanzie debbano essere emesse da istituti locali o estese oltre la durata prevista, con costi finanziari aggiuntivi."},{"gruppo":"P.2 Personale e subappalto","title":"Permessi di lavoro, visti e distacco del personale","description":"Il rischio che le pratiche di distacco e ingresso del personale trasfertista richiedano tempi non compatibili con la mobilitazione."},{"gruppo":"P.2 Personale e subappalto","title":"Qualificazione e produttività dei subappaltatori locali","description":"Il rischio che la resa effettiva della manodopera locale sia inferiore a quella assunta nel preventivo di montaggio."},{"gruppo":"P.2 Personale e subappalto","title":"Calendario lavorativo e festività locali","description":"Il rischio che festività, ferie collettive e orari di lavoro del paese riducano le giornate utili rispetto al programma."},{"gruppo":"P.2 Personale e subappalto","title":"Fiscalità indiretta e stabile organizzazione","description":"Il rischio che la permanenza del cantiere configuri una stabile organizzazione, con obblighi fiscali e contributivi non valorizzati."},{"gruppo":"P.3 Logistica","title":"Dogane, dazi e tempi di sdoganamento","description":"Il rischio che le pratiche doganali trattengano materiali in frontiera, bloccando attività di montaggio già mobilitate."},{"gruppo":"P.3 Logistica","title":"Trasporti eccezionali e permessi di percorso","description":"Il rischio che i colli fuori sagoma richiedano permessi, scorte o adeguamenti di percorso con tempi e costi superiori al previsto."},{"gruppo":"P.3 Logistica","title":"Disponibilità dei mezzi di sollevamento sul mercato locale","description":"Il rischio che gru di portata adeguata non siano reperibili nelle date previste, o a tariffe superiori a quelle di preventivo."},{"gruppo":"P.3 Logistica","title":"Qualità dei materiali di consumo acquistati in loco","description":"Il rischio che consumabili approvvigionati localmente non rispettino le specifiche, con rilavorazioni e contestazioni in collaudo."}]},"civile-infra":{"nome":"Opere civili e infrastrutture di impianto","sottotitolo":"Fondazioni, terreni, permessi edilizi, interfaccia con il montaggio","extra":[{"gruppo":"P.1 Terreno e fondazioni","title":"Caratterizzazione geotecnica insufficiente","description":"Il rischio che le indagini disponibili in gara non rappresentino il terreno reale, con cambio di tipologia fondazionale dopo l'aggiudicazione."},{"gruppo":"P.1 Terreno e fondazioni","title":"Presenza di acqua di falda e aggottamenti","description":"Il rischio che la quota di falda imponga sistemi di aggottamento o impermeabilizzazione non previsti negli scavi."},{"gruppo":"P.1 Terreno e fondazioni","title":"Bonifica bellica o ritrovamenti archeologici","description":"Il rischio che gli scavi attivino procedure di bonifica o sorveglianza archeologica, con sospensioni non imputabili al fornitore ma a carico del programma."},{"gruppo":"P.1 Terreno e fondazioni","title":"Sottoservizi esistenti non mappati","description":"Il rischio che reti interrate non documentate emergano in corso di scavo, imponendo deviazioni e fermi."},{"gruppo":"P.2 Autorizzazioni","title":"Rilascio del titolo edilizio e prescrizioni","description":"Il rischio che permesso di costruire o SCIA arrivino con prescrizioni che modificano opere già progettate."},{"gruppo":"P.2 Autorizzazioni","title":"Deposito del calcolo strutturale e collaudo statico","description":"Il rischio che le pratiche strutturali presso l'ente competente condizionino l'inizio delle opere o il loro collaudo finale."},{"gruppo":"P.3 Interfaccia con il montaggio","title":"Tolleranze dei tirafondi rispetto alle carpenterie","description":"Il rischio che gli scostamenti sui piani di posa impediscano il montaggio diretto delle strutture, con ripassi e spessoramenti in sito."},{"gruppo":"P.3 Interfaccia con il montaggio","title":"Disponibilità delle aree per stoccaggio e premontaggio","description":"Il rischio che le superfici concesse in sito non bastino per il prefabbricato, imponendo aree esterne a noleggio e doppie movimentazioni."},{"gruppo":"P.3 Interfaccia con il montaggio","title":"Consegna delle fondazioni in ritardo sul montaggio","description":"Il rischio che le opere civili non liberino le aree alle date previste, mettendo in attesa squadre e mezzi già mobilitati."},{"gruppo":"P.3 Interfaccia con il montaggio","title":"Viabilità di cantiere e portanza delle piste","description":"Il rischio che le piste non reggano i carichi dei mezzi di sollevamento, con rifacimenti e piastre di ripartizione non quotate."}]}};
 
 /* ============================================================
    Calcoli
@@ -724,7 +772,7 @@ function renderTable(which){
       <td class="num">${r.cost||"<span class='muted'>—</span>"}</td>
       <td class="num">${r.prob||"<span class='muted'>—</span>"}</td>
       <td>${rankCell(r)}</td>
-      <td>${r.strat?esc(r.strat):"<span class='muted'>—</span>"}${r.stratDesc?`<div class="muted" style="font-family:var(--sans);font-size:11.5px;max-width:26ch;margin-top:3px">${esc(r.stratDesc)}</div>`:""}</td>
+      <td>${r.strat?esc(r.strat):"<span class='muted'>—</span>"}${r.stratDesc?`<div class="muted" style="font-size:11.5px;max-width:26ch;margin-top:3px">${esc(r.stratDesc)}</div>`:""}</td>
       <td class="num">${r.direct?fmt(r.direct):"<span class='muted'>—</span>"}</td>
       <td class="num">${calcContingency(r)?fmt(calcContingency(r)):"<span class='muted'>—</span>"}</td>
       <td>${esc(r.trigger)||"<span class='muted'>—</span>"}</td>
@@ -799,7 +847,7 @@ function renderBars(){
   $("#bars-top").innerHTML = top.map(r=>{
     const n = roRank(r), b = band(n);
     return `<div class="bar" style="grid-template-columns:1fr 62px 92px">
-      <span style="font-family:var(--sans);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.desc)}">${esc(r.desc)}</span>
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.desc)}">${esc(r.desc)}</span>
       <span class="rank b${b}" style="justify-self:start"><span class="glyph">${BAND_GLYPH[b]}</span>${n}</span>
       <span class="val">${r.man?fmtShort(r.man):"—"}</span></div>`;
   }).join("") || `<p class="hint">Nessun rischio aperto valutato.</p>`;
@@ -815,35 +863,104 @@ function renderDiscFilters(){
   fill("#f-opp-disc", OPPS, "Tutte le discipline");
 }
 
-/* ---------- RBS ---------- */
+/* ---------- RBS ----------
+   La struttura attiva = le voci del template (sempre presenti, tracciabili al
+   file sorgente) più le voci specifiche del profilo di commessa scelto. */
 let activeSub = null;
+let LIB = [];
+
+function buildLibrary(){
+  const prof = RBS_PROFILES[project.rbs] || RBS_PROFILES["epci-generale"];
+  const extra = (prof.extra||[]).map(e=>({
+    category: "P. "+prof.nome, subcategory: e.gruppo,
+    title: e.title, description: e.description, origine: "profilo"
+  }));
+  const base = GUIDANCE.map(g=>({...g, origine: "template"}));
+  LIB = extra.concat(base);
+  if(activeSub && !LIB.some(g=>g.subcategory===activeSub)) activeSub = null;
+}
+
+function renderProfileSelect(){
+  const keys = Object.keys(RBS_PROFILES);
+  const opts = keys.map(k=>`<option value="${k}"${k===project.rbs?" selected":""}>${esc(RBS_PROFILES[k].nome)}</option>`).join("");
+  ["#f-rbs-prof","#p-rbs"].forEach(sel=>{ const el=$(sel); if(el) el.innerHTML = opts; });
+  const prof = RBS_PROFILES[project.rbs] || RBS_PROFILES["epci-generale"];
+  const n = (prof.extra||[]).length;
+  $("#rbs-profnote").innerHTML = n
+    ? `<b>${esc(prof.nome)}</b> — ${esc(prof.sottotitolo)}. Aggiunge <b>${n} voci</b> specifiche alle ${GUIDANCE.length} del template, segnate con <span class="orig profilo">profilo</span>.`
+    : `<b>${esc(prof.nome)}</b> — ${esc(prof.sottotitolo)}.`;
+}
+
 function renderRBS(){
+  buildLibrary();
+  renderProfileSelect();
+  const q = ($("#f-g-q").value||"").toLowerCase();
+  const onlyProf = $("#f-g-only").checked;
+  const inScope = g => (!onlyProf || g.origine==="profilo")
+    && (!q || (g.title+" "+g.description+" "+g.subcategory).toLowerCase().includes(q));
+
+  // I conteggi del menu riflettono la ricerca, così si vede subito dove sono i risultati.
   const subs = [];
-  GUIDANCE.forEach(g=>{ if(!subs.find(s=>s.k===g.subcategory)) subs.push({k:g.subcategory, cat:g.category, n:0}); });
-  subs.forEach(s=>{ s.n = GUIDANCE.filter(g=>g.subcategory===s.k).length; });
-  let html = "", lastCat = null;
-  html += `<button data-sub="" aria-current="${activeSub===null}"><span>Tutte le voci</span><span class="ct">${GUIDANCE.length}</span></button>`;
+  LIB.forEach(g=>{ if(!subs.find(s=>s.k===g.subcategory)) subs.push({k:g.subcategory, cat:g.category}); });
+  subs.forEach(s=>{ s.n = LIB.filter(g=>g.subcategory===s.k && inScope(g)).length; });
+  const tot = LIB.filter(inScope).length;
+
+  let html = `<button data-sub="" aria-current="${activeSub===null}"><span>Tutte le voci</span><span class="ct">${tot}</span></button>`;
+  let lastCat = null;
   subs.forEach(s=>{
     if(s.cat!==lastCat){ html += `<div class="cat">${esc(s.cat)}</div>`; lastCat = s.cat; }
-    html += `<button data-sub="${esc(s.k)}" aria-current="${activeSub===s.k}"><span>${esc(s.k)}</span><span class="ct">${s.n}</span></button>`;
+    html += `<button data-sub="${esc(s.k)}" aria-current="${activeSub===s.k}"${s.n?"":' class="empty"'}>
+      <span>${esc(s.k)}</span><span class="ct">${s.n}</span></button>`;
   });
   $("#rbs-nav").innerHTML = html;
-  $("#g-total").textContent = GUIDANCE.length;
+  $("#g-total").textContent = LIB.length;
   renderRBSItems();
 }
+
 function renderRBSItems(){
   const q = ($("#f-g-q").value||"").toLowerCase();
-  const items = GUIDANCE.filter(g=>
+  const onlyProf = $("#f-g-only").checked;
+  const items = LIB.filter(g=>
     (!activeSub || g.subcategory===activeSub) &&
-    (!q || (g.title+" "+g.description).toLowerCase().includes(q)));
-  $("#g-count").textContent = `${items.length} voci`;
-  $("#rbs-items").innerHTML = items.length ? items.map((g,i)=>`<article class="gitem">
+    (!onlyProf || g.origine==="profilo") &&
+    (!q || (g.title+" "+g.description+" "+g.subcategory).toLowerCase().includes(q)));
+
+  $("#g-count").textContent = q && !activeSub
+    ? `${items.length} risultati su tutta la struttura`
+    : `${items.length} voci`;
+
+  $("#rbs-items").innerHTML = items.length ? items.map(g=>`<article class="gitem">
       <h4>${esc(g.title)}</h4>
       <p>${esc(g.description)}</p>
-      <div class="foot"><span class="ref">${esc(g.subcategory)}</span>
-      <button class="btn sm" data-add-guidance="${GUIDANCE.indexOf(g)}">Aggiungi al registro →</button></div>
+      <div class="foot">
+        <span class="ref"><span class="orig ${g.origine}">${g.origine}</span> ${esc(g.subcategory)}</span>
+        <button class="btn sm" data-add-guidance="${LIB.indexOf(g)}">Aggiungi al registro →</button></div>
     </article>`).join("")
-    : `<p class="hint">Nessuna voce trovata.</p>`;
+    : emptyStateHTML(q);
+}
+
+/* Un termine può esistere in un profilo diverso da quello in uso: dirlo evita
+   di concludere che la voce non esista. */
+function otherProfileHits(q){
+  if(!q) return [];
+  return Object.keys(RBS_PROFILES)
+    .filter(k => k !== project.rbs)
+    .map(k => ({
+      k, nome: RBS_PROFILES[k].nome,
+      n: (RBS_PROFILES[k].extra||[]).filter(e =>
+          (e.title+" "+e.description+" "+e.gruppo).toLowerCase().includes(q)).length
+    }))
+    .filter(x => x.n > 0);
+}
+
+function emptyStateHTML(q){
+  const parts = [`Nessuna voce corrisponde${q?` a «${esc(q)}»`:""}${activeSub?` dentro ${esc(activeSub)}`:""}.`];
+  if(activeSub && q) parts.push(`<button class="btn sm" data-sub-clear>Cerca in tutta la struttura</button>`);
+  const altri = otherProfileHits(q);
+  if(altri.length) parts.push(`<br><span style="display:inline-block;margin-top:8px">Il termine però compare in ${
+    altri.map(a=>`<button class="btn sm" data-switch-prof="${a.k}">${esc(a.nome)} · ${a.n}</button>`).join(" ")
+  }</span>`);
+  return `<p class="hint">${parts.join(" ")}</p>`;
 }
 
 /* ============================================================
@@ -869,7 +986,7 @@ function openDrawer(kind, rec, isNew, prefill){
     : (kind==="risk" ? "Rischio "+editing.record.id : "Opportunità "+editing.record.id);
   $("#d-sub").textContent = `ID ${editing.record.id} · ${kind==="risk"?"Registro rischi":"Registro opportunità"}`;
   $("#d-delete").style.display = isNew ? "none" : "";
-  renderPhases(); renderPane();
+  renderPane();
   $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
   $("#scrim").classList.add("on");
 }
@@ -877,19 +994,66 @@ function closeDrawer(){
   $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true");
   $("#scrim").classList.remove("on"); editing = null;
 }
+/* Ogni fase dichiara la domanda a cui risponde e quando è completa: il rail
+   può così mostrare a che punto sei, invece di sembrare cinque schede uguali. */
+const STEPS = [
+  {domanda:"Di che rischio si tratta, e chi se ne occupa?",
+   colonne:"ID · Discipline · Description · Status · Owner",
+   fatto:r=>!!String(r.desc||"").trim()},
+  {domanda:"Quanto costa se accade, prima e dopo la mitigazione?",
+   colonne:"Unmanaged Impact · Managed Impact · Trigger Date",
+   fatto:r=>(r.unm||0)>0 || (r.man||0)>0},
+  {domanda:"Quanto è probabile, e quanto pesa su una scala 1–5?",
+   colonne:"Schedule Impact · Cost Impact · Probability · RO Rank",
+   fatto:r=>!!r.prob && (!!r.sched || !!r.cost)},
+  {domanda:"Cosa facciamo per gestirlo?",
+   colonne:"Strategy Category · Strategy Description",
+   fatto:r=>!!r.strat},
+  {domanda:"Quanto va già a budget, e quanto resta da accantonare?",
+   colonne:"Direct Cost · Retained as Contingency · Calculated Contingency",
+   fatto:()=>true, opzionale:true}
+];
+
 function renderPhases(){
-  $("#d-phases").innerHTML = PHASES_IT.map((p,i)=>
-    `<button class="phase" data-phase="${i}" aria-current="${i===phase}"><span class="pn">${i+1}</span>${p}</button>`).join("");
+  const r = editing.record;
+  $("#d-phases").innerHTML = PHASES_IT.map((p,i)=>{
+    const done = STEPS[i].fatto(r);
+    const state = i===phase ? "current" : done ? "done" : "todo";
+    return `<button class="phase ${state}" data-phase="${i}" aria-current="${i===phase}"
+      title="${esc(STEPS[i].domanda)}"><span class="pn">${done&&i!==phase?"✓":i+1}</span>${p}</button>`;
+  }).join("");
 }
-function calcboxHTML(r, isRisk){
+
+/* L'esito calcolato resta sempre a vista, non solo nelle fasi che lo producono:
+   è il motivo per cui si compila il registro. */
+function renderOutcome(){
+  const r = editing.record, isRisk = editing.kind==="risk";
   const rank = roRank(r), b = band(rank);
-  return `<div class="calcbox" data-calcbox>
-    <div class="item"><div class="k">RO Rank</div><div class="v">${rank!=null?`<span class="rank b${b}"><span class="glyph">${BAND_GLYPH[b]}</span>${rank}</span>`:"—"}</div></div>
-    <div class="item"><div class="k">Banda</div><div class="v" style="font-size:14px">${rank!=null?BAND_LABEL[b]:"—"}</div></div>
-    <div class="item"><div class="k">${isRisk?"Contingency calcolata":"Offset calcolato"}</div><div class="v" style="font-size:15px">${fmt(calcContingency(r))}</div></div>
-    <div class="item"><div class="k">Fattore probabilità</div><div class="v" style="font-size:15px">${r.prob?(PROB_FACTOR[r.prob]*100)+"%":"—"}</div></div>
-  </div>`;
+  $("#d-outcome").innerHTML = `
+    <div class="item"><div class="k">RO Rank</div><div class="v">${
+      rank!=null?`<span class="rank b${b}"><span class="glyph">${BAND_GLYPH[b]}</span>${rank}</span>`
+      :`<span class="pending">in attesa della fase 3</span>`}</div></div>
+    <div class="item"><div class="k">Banda</div><div class="v sm">${rank!=null?BAND_LABEL[b]:"—"}</div></div>
+    <div class="item"><div class="k">${isRisk?"Contingency calcolata":"Offset calcolato"}</div><div class="v sm">${fmt(calcContingency(r))}</div></div>
+    <div class="item"><div class="k">Fattore probabilità</div><div class="v sm">${r.prob?(PROB_FACTOR[r.prob]*100)+"%":"—"}</div></div>`;
 }
+
+/* Dice cosa manca prima di salvare, invece di lasciarlo scoprire dopo. */
+function renderMissing(){
+  const r = editing.record;
+  const gaps = STEPS.map((s,i)=>({i, s})).filter(x=>!x.s.opzionale && !x.s.fatto(r));
+  const el = $("#d-missing");
+  if(!gaps.length){
+    el.className = "d-missing ok";
+    el.innerHTML = `<span class="glyph">✓</span> Voce completa: puoi salvarla.`;
+    return;
+  }
+  el.className = "d-missing";
+  el.innerHTML = `<span class="glyph">○</span> Manca: ` + gaps.map(x=>
+    `<button class="lnk" data-phase="${x.i}">${x.i+1}. ${PHASES_IT[x.i]}</button>`).join(" · ")
+    + ` <span class="muted">— puoi salvare comunque e completarla dopo.</span>`;
+}
+
 function costSuggestHTML(r){
   const sugg = suggestCostImpact(r.man);
   if(!sugg) return "";
@@ -900,8 +1064,8 @@ function costSuggestHTML(r){
    mentre l'utente scrive gli farebbe perdere il fuoco a ogni tasto. */
 function refreshDerived(){
   if(!editing) return;
-  const r = editing.record, isRisk = editing.kind==="risk";
-  $$("#d-body [data-calcbox]").forEach(el=>{ el.outerHTML = calcboxHTML(r, isRisk); });
+  const r = editing.record;
+  renderOutcome(); renderPhases(); renderMissing();
   const sg = document.querySelector("#d-body [data-cost-suggest]");
   if(sg) sg.innerHTML = costSuggestHTML(r);
   const cc = document.querySelector("#d-body [data-calc-contingency]");
@@ -912,10 +1076,17 @@ function renderPane(){
   const r = editing.record, isRisk = editing.kind==="risk";
   const STRATS = isRisk ? RISK_STRATEGIES : OPP_STRATEGIES;
   const s = costScale();
-  const rank = roRank(r), b = band(rank);
-  const sugg = suggestCostImpact(r.man);
 
-  const calcbox = calcboxHTML(r, isRisk);
+  renderOutcome(); renderPhases(); renderMissing();
+  $("#d-back").disabled = phase===0;
+  $("#d-next").disabled = phase===STEPS.length-1;
+  $("#d-next").textContent = `Avanti: ${PHASES_IT[Math.min(phase+1,STEPS.length-1)]} →`;
+
+  const intro = `<header class="stephead">
+    <div class="n">Fase ${phase+1} di ${STEPS.length} · ${esc(PHASES[phase])}</div>
+    <h4>${esc(STEPS[phase].domanda)}</h4>
+    <div class="cols">Compila: ${esc(STEPS[phase].colonne)}</div>
+  </header>`;
 
   const panes = [
     // 1. Identify
@@ -930,7 +1101,7 @@ function renderPane(){
           <select data-f="status">${["Open","Closed","On hold"].map(o=>`<option${o===r.status?" selected":""}>${o}</option>`).join("")}</select></div>
         <div class="field"><label>Owner</label><input data-f="owner" value="${esc(r.owner)}" placeholder="Iniziali del responsabile"></div>
       </div>
-      <p class="hint">Suggerimento: usa la <b>Guida RBS</b> per partire da una delle ${GUIDANCE.length} voci di checklist invece che da un foglio bianco.</p>
+      <p class="hint">Suggerimento: invece del foglio bianco, parti da una delle ${LIB.length} voci della struttura <b>${esc((RBS_PROFILES[project.rbs]||RBS_PROFILES["epci-generale"]).nome)}</b> nella Guida RBS.</p>
     </div>`,
     // 2. Evaluate
     `<div class="pane on">
@@ -947,7 +1118,6 @@ function renderPane(){
     </div>`,
     // 3. Prioritize & Rank
     `<div class="pane on">
-      ${calcbox}
       <div class="grid3">
         <div class="field"><label>Impatto schedule</label>
           <select data-f="sched"><option value="0">—</option>${[1,2,3,4,5].map(i=>`<option value="${i}"${r.sched===i?" selected":""}>${i} · ${SCHED_SCALE[i]}</option>`).join("")}</select></div>
@@ -969,7 +1139,6 @@ function renderPane(){
     </div>`,
     // 5. Cost allocation
     `<div class="pane on">
-      ${calcbox}
       <div class="grid2">
         <div class="field"><label>${isRisk?"Incluso come costo diretto":"Ottenuto come risparmio diretto"} <span class="src">/ ${isRisk?"Included As Direct Cost":"Achieved As Direct Savings"}</span></label><input type="number" data-f="direct" value="${r.direct||''}" placeholder="0"></div>
         <div class="field"><label>${isRisk?"Trattenuto come contingency":"Offset di contingency"} <span class="src">/ ${isRisk?"Retained as Contingency":"Contingency Offset"}</span></label><input type="number" data-f="cont" value="${r.cont||''}" placeholder="0"></div>
@@ -978,7 +1147,7 @@ function renderPane(){
       <p class="hint">Impatto gestito × punto alto della fascia di probabilità (${r.prob?PROB_FACTOR[r.prob]*100+"%":"—"}) − quota già a costo diretto. Non si edita.</p>
     </div>`
   ];
-  $("#d-body").innerHTML = panes[phase];
+  $("#d-body").innerHTML = intro + panes[phase];
 }
 
 /* ============================================================
@@ -1145,6 +1314,8 @@ function syncProjectForm(){
   $("#p-by").value       = project.by;
   $("#p-value").value    = project.value;
   $("#p-currency").value = project.currency;
+  if(!RBS_PROFILES[project.rbs]) project.rbs = "epci-generale";
+  $("#p-rbs").value = project.rbs;
 }
 
 window.addEventListener("beforeunload", e=>{
@@ -1198,15 +1369,25 @@ document.addEventListener("click", e=>{
     else renderTable("risk");
     return;
   }
-  const ph = e.target.closest(".phase");
-  if(ph){ phase = +ph.dataset.phase; renderPhases(); renderPane(); return; }
+  const ph = e.target.closest("[data-phase]");
+  if(ph && editing){ phase = +ph.dataset.phase; renderPane(); return; }
 
   const sub = e.target.closest("#rbs-nav button");
   if(sub){ activeSub = sub.dataset.sub || null; renderRBS(); return; }
 
+  if(e.target.closest("[data-sub-clear]")){ activeSub = null; renderRBS(); return; }
+
+  const sw = e.target.closest("[data-switch-prof]");
+  if(sw){
+    project.rbs = sw.dataset.switchProf; activeSub = null;
+    renderRBS(); touch();
+    toast(`Struttura RBS: ${RBS_PROFILES[project.rbs].nome}`);
+    return;
+  }
+
   const add = e.target.closest("[data-add-guidance]");
   if(add){
-    const g = GUIDANCE[+add.dataset.addGuidance];
+    const g = LIB[+add.dataset.addGuidance];
     show("rischi");
     openDrawer("risk", null, true, {desc:g.title, notes:g.description, disc:g.subcategory.replace(/^[\d.]+\s*/,"")});
     return;
@@ -1236,6 +1417,8 @@ $("#d-body").addEventListener("input", e=>{
 
 $("#add-risk").addEventListener("click", ()=>openDrawer("risk", null, true));
 $("#add-opp").addEventListener("click", ()=>openDrawer("opp", null, true));
+$("#d-back").addEventListener("click", ()=>{ if(phase>0){ phase--; renderPane(); } });
+$("#d-next").addEventListener("click", ()=>{ if(phase<STEPS.length-1){ phase++; renderPane(); } });
 $("#d-close").addEventListener("click", closeDrawer);
 $("#d-cancel").addEventListener("click", closeDrawer);
 $("#scrim").addEventListener("click", closeDrawer);
@@ -1256,7 +1439,21 @@ $("#d-delete").addEventListener("click", ()=>{
   if(i>-1) data.splice(i,1);
   closeDrawer(); renderAll(); touch(); toast(`Voce ${record.id} eliminata`);
 });
-$("#f-g-q").addEventListener("input", renderRBSItems);
+$("#f-g-q").addEventListener("input", ()=>{
+  // Chi scrive nella casella si aspetta di cercare in tutta la struttura:
+  // il paragrafo aperto smette di restringere e torna selezionabile dopo.
+  if($("#f-g-q").value.trim()) activeSub = null;
+  renderRBS();
+});
+$("#f-g-only").addEventListener("change", ()=>{ activeSub = null; renderRBS(); });
+["#f-rbs-prof","#p-rbs"].forEach(sel=>{
+  $(sel).addEventListener("change", e=>{
+    project.rbs = e.target.value;
+    activeSub = null;
+    renderRBS(); renderProfileSelect(); touch();
+    toast(`Struttura RBS: ${RBS_PROFILES[project.rbs].nome}`);
+  });
+});
 
 $("#savebar").addEventListener("click", e=>{
   const b = e.target.closest("[data-save]"); if(!b) return;
